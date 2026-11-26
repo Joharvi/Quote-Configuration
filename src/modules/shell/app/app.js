@@ -1,6 +1,7 @@
 import { LightningElement } from 'lwc';
 import { subscribe, navigate, linkHref } from '../../../router';
 import { isQuoteSessionActive, subscribeQuoteSession } from '../../data/quoteSession/quoteSession';
+import { hasSubmittedQuotes, subscribeQuotesStore } from '../../data/quotesStore/quotesStore';
 import { routes } from '../../../routes.config';
 import {
     apps,
@@ -30,7 +31,8 @@ import QuotePricing from 'page/quotePricing';
 import QuoteBillingInformation from 'page/quoteBillingInformation';
 import QuoteSpecialTerms from 'page/quoteSpecialTerms';
 import QuoteReview from 'page/quoteReview';
-import QuoteRecord from 'page/quoteRecord';
+import QuotesList from 'page/quotesList';
+import QuoteDetail from 'page/quoteDetail';
 
 /** Option A: explicit registration – add one import + one entry here when adding a route */
 const ROUTE_COMPONENTS = {
@@ -53,7 +55,8 @@ const ROUTE_COMPONENTS = {
     'page-quote-billing-information': QuoteBillingInformation,
     'page-quote-special-terms': QuoteSpecialTerms,
     'page-quote-review': QuoteReview,
-    'page-quote-record': QuoteRecord,
+    'page-quotes-list': QuotesList,
+    'page-quote-detail': QuoteDetail,
 };
 
 /** Derived from routes.config: component name → nav page id (includes navHighlight for child routes) */
@@ -86,8 +89,10 @@ export default class App extends LightningElement {
     _handleSystemColorSchemeChange = null;
     _currentApp = getPersistedAppId() || DEFAULT_APP_ID;
     _quoteTabVisible = isQuoteSessionActive();
+    _quotesTabVisible = hasSubmittedQuotes();
     selectedPanel = 'agentforce_panel';
     isPanelOpen = false;
+    _animFlip = false;
 
     get componentCtor() {
         if (this.isBuilderApp) return Builder;
@@ -132,17 +137,22 @@ export default class App extends LightningElement {
                 const path = r.navPath ?? r.path;
                 return { page: r.navPage, label: r.navLabel, path, href: linkHref(path) };
             });
+        const injected = [];
         if (this._quoteTabVisible && app.id === 'standard') {
             const quoteRoute = NAV_PAGE_TO_ROUTE['quoteConfigurator'];
             if (quoteRoute) {
                 const path = quoteRoute.navPath ?? quoteRoute.path;
-                return [
-                    { page: quoteRoute.navPage, label: quoteRoute.navLabel, path, href: linkHref(path) },
-                    ...baseItems,
-                ];
+                injected.push({ page: quoteRoute.navPage, label: quoteRoute.navLabel, path, href: linkHref(path) });
             }
         }
-        return baseItems;
+        if (this._quotesTabVisible && app.id === 'standard') {
+            const quotesRoute = NAV_PAGE_TO_ROUTE['quotes'];
+            if (quotesRoute) {
+                const path = quotesRoute.navPath ?? quotesRoute.path;
+                injected.push({ page: quotesRoute.navPage, label: quotesRoute.navLabel, path, href: linkHref(path) });
+            }
+        }
+        return injected.length > 0 ? [...injected, ...baseItems] : baseItems;
     }
 
     /**
@@ -176,7 +186,11 @@ export default class App extends LightningElement {
         this._unsubscribeQuoteSession = subscribeQuoteSession((active) => {
             this._quoteTabVisible = active;
         });
+        this._unsubscribeQuotesStore = subscribeQuotesStore((quotes) => {
+            this._quotesTabVisible = quotes.length > 0;
+        });
         this.unsubscribe = subscribe((route) => {
+            const prevComponent = this.route?.component;
             this.route = route;
             const newApp = route?.app ?? DEFAULT_APP_ID;
             if (newApp && newApp !== this._currentApp) {
@@ -184,6 +198,9 @@ export default class App extends LightningElement {
             }
             if (route?.app) persistAppId(newApp);
             this._syncBuilderRootClass();
+            if (prevComponent !== undefined && prevComponent !== route?.component) {
+                this._animFlip = !this._animFlip;
+            }
         });
     }
 
@@ -243,6 +260,7 @@ export default class App extends LightningElement {
     disconnectedCallback() {
         this.unsubscribe?.();
         this._unsubscribeQuoteSession?.();
+        this._unsubscribeQuotesStore?.();
         document.documentElement.classList.remove('builder-active');
         this._unbindSystemColorScheme();
     }
@@ -312,6 +330,10 @@ export default class App extends LightningElement {
 
     get panelClasses() {
         return `slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right ${this.isPanelOpen ? 'slds-is-open' : ''}`;
+    }
+
+    get mainInnerClass() {
+        return this._animFlip ? 'app-main__inner app-main__enter-b' : 'app-main__inner app-main__enter-a';
     }
 
     get currentRouteComponent() {

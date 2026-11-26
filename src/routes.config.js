@@ -132,11 +132,17 @@ export const routes = [
     navHighlight: 'quoteConfigurator',
   },
   {
-    path: '/quote/record',
-    component: 'page-quote-record',
-    title: 'Quote Record',
-    navPage: 'quoteRecord',
+    path: '/quotes',
+    component: 'page-quotes-list',
+    title: 'Quotes',
+    navPage: 'quotes',
     navLabel: 'Quotes',
+  },
+  {
+    path: '/quotes/:id',
+    component: 'page-quote-detail',
+    title: (params) => `Quote ${params.id}`,
+    navHighlight: 'quotes',
   },
   {
     path: '/',

@@ -1,0 +1,269 @@
+<template>
+    <div class="slds-p-horizontal_medium slds-p-top_medium slds-p-bottom_large">
+
+        <!-- Page header — record-home with breadcrumb back to Quotes list -->
+        <ui-page-header
+            variant="record-home"
+            icon-name="standard:quotes"
+            object-label="Quote"
+            title={quoteTitle}
+            fields={highlightFields}
+            breadcrumbs={breadcrumbs}>
+            <div slot="actions">
+                <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                        <lightning-button
+                            label="Slack"
+                            icon-name="utility:slack"
+                            icon-position="left"
+                            variant="neutral">
+                        </lightning-button>
+                    </div>
+                    <div class="slds-page-header__control">
+                        <lightning-button-group>
+                            <lightning-button label="Configure Quote" variant="neutral" onclick={handleConfigureQuote}></lightning-button>
+                            <lightning-button label="Manage Tenant Information" variant="neutral" onclick={handleManageTenant}></lightning-button>
+                            <lightning-button label="Submit for Approval" variant="neutral"></lightning-button>
+                            <lightning-button-icon
+                                icon-name="utility:down"
+                                variant="neutral"
+                                alternative-text="More actions">
+                            </lightning-button-icon>
+                        </lightning-button-group>
+                    </div>
+                </div>
+            </div>
+        </ui-page-header>
+
+        <!-- Quote issues widget — shown only when quote has unresolved issues -->
+        <template lwc:if={_hasIssues}>
+            <ui-quote-issues-widget
+                class="qrd-issues"
+                product-count={_productCount}
+                issues={_issues}
+                onconfiguretenant={handleConfigureTenant}>
+            </ui-quote-issues-widget>
+        </template>
+
+        <!-- Tab bar -->
+        <lightning-tabset>
+
+            <!-- Details tab -->
+            <lightning-tab label="Details" value="details">
+                <div class="qrd-layout">
+
+                    <!-- Main: Information card -->
+                    <div class="qrd-layout__main">
+                        <lightning-card label="Information" icon-name="utility:switch">
+                            <div class="slds-grid slds-gutters_small slds-p-around_medium">
+
+                                <!-- Left column -->
+                                <div class="slds-col">
+                                    <lightning-input
+                                        label="Quote Number"
+                                        value={quoteNumber}
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Owner ID"
+                                        value="Vikrant Shukla"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Account Name"
+                                        value={accountName}
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Opportunity Name"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Service Start Date"
+                                        value="10/2/2025"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Valid Until Date"
+                                        value="10/2/2025"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Owner Region"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Has Inconsistent Asset"
+                                        value="False"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Billing Frequency (Prior vs Quote)"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Right column -->
+                                <div class="slds-col">
+                                    <lightning-input
+                                        label="Quote Record Type"
+                                        value="New Business"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Transfer Type"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Status"
+                                        value="In Approval"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Quote Currency"
+                                        value="USD - U.S. Dollar"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Q2O Sync Status"
+                                        value="Successful"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Cloned from Quote"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="SELA Quote Type"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="SELA Quote"
+                                        value=""
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                    <lightning-input
+                                        label="Has Product For Sops Review"
+                                        value="False"
+                                        read-only
+                                        variant="label-stacked">
+                                    </lightning-input>
+                                </div>
+
+                            </div>
+                        </lightning-card>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="qrd-layout__sidebar">
+
+                        <!-- Address Validation Status -->
+                        <lightning-card>
+                            <div slot="title" class="qrd-sidebar-card__title">
+                                <lightning-icon
+                                    icon-name="custom:custom106"
+                                    size="small"
+                                    alternative-text="Address Validation Status">
+                                </lightning-icon>
+                                <span>Address Validation Status</span>
+                            </div>
+                            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                                <lightning-button
+                                    label="Address and Tax Validator"
+                                    variant="neutral"
+                                    class="qrd-full-width-btn">
+                                </lightning-button>
+                            </div>
+                        </lightning-card>
+
+                        <!-- Related List Quick Links -->
+                        <lightning-card label="Related List Quick Links">
+                            <div class="slds-p-horizontal_medium slds-p-bottom_small">
+                                <div class="slds-grid slds-gutters_small slds-m-bottom_x-small">
+                                    <div class="slds-col">
+                                        <a href="javascript:void(0)" class="slds-text-link">Pricing Agreements (0)</a>
+                                    </div>
+                                    <div class="slds-col">
+                                        <a href="javascript:void(0)" class="slds-text-link">Quote Line Items (10)</a>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-gutters_small slds-m-bottom_x-small">
+                                    <div class="slds-col">
+                                        <a href="javascript:void(0)" class="slds-text-link">Special Terms (0)</a>
+                                    </div>
+                                    <div class="slds-col">
+                                        <a href="javascript:void(0)" class="slds-text-link">Related Contracts (1)</a>
+                                    </div>
+                                </div>
+                                <div class="slds-grid slds-gutters_small slds-m-bottom_small">
+                                    <div class="slds-col">
+                                        <a href="javascript:void(0)" class="slds-text-link">Approval History (0)</a>
+                                    </div>
+                                    <div class="slds-col"></div>
+                                </div>
+                                <div class="qrd-quick-links__footer">
+                                    <a href="javascript:void(0)" class="slds-text-link">Show All (17)</a>
+                                </div>
+                            </div>
+                        </lightning-card>
+
+                        <!-- Slack / Activity -->
+                        <lightning-card>
+                            <div slot="title" class="qrd-sidebar-card__title">
+                                <lightning-icon
+                                    icon-name="standard:ai_slack_summary"
+                                    size="small"
+                                    alternative-text="Slack Channel">
+                                </lightning-icon>
+                                <span>Slack Channel</span>
+                            </div>
+                            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                                <div class="qrd-slack-empty">
+                                    <lightning-icon
+                                        icon-name="standard:prompt"
+                                        size="medium"
+                                        alternative-text="">
+                                    </lightning-icon>
+                                    <p class="slds-text-body_small slds-text-color_weak">No slack channel linked yet.</p>
+                                </div>
+                            </div>
+                        </lightning-card>
+
+                    </div>
+                </div>
+            </lightning-tab>
+
+            <!-- Related tab (placeholder) -->
+            <lightning-tab label="Related" value="related">
+                <div class="slds-p-around_medium slds-text-color_weak slds-text-body_regular">
+                    No related items to display.
+                </div>
+            </lightning-tab>
+
+        </lightning-tabset>
+
+    </div>
+</template>

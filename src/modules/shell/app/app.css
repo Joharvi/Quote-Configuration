@@ -87,6 +87,22 @@
     position: relative;
 }
 
+@keyframes pageEnterA {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageEnterB {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.app-main__enter-a {
+    animation: pageEnterA 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.app-main__enter-b {
+    animation: pageEnterB 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .slds-section {
     border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
     border-radius: var(--slds-g-radius-border-2, 0.5rem);

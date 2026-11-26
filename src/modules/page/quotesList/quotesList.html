@@ -1,0 +1,68 @@
+<template>
+    <div class="slds-p-horizontal_medium slds-p-top_medium slds-p-bottom_large">
+
+        <ui-page-header
+            variant="object-home"
+            icon-name="standard:quotes"
+            object-label="Quotes"
+            title="Quotes">
+        </ui-page-header>
+
+        <template lwc:if={hasQuotes}>
+            <div class="slds-m-top_medium">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col" class="slds-text-title_caps">
+                                <div class="slds-truncate" title="Quote Number">Quote Number</div>
+                            </th>
+                            <th scope="col" class="slds-text-title_caps">
+                                <div class="slds-truncate" title="Account">Account</div>
+                            </th>
+                            <th scope="col" class="slds-text-title_caps">
+                                <div class="slds-truncate" title="Status">Status</div>
+                            </th>
+                            <th scope="col" class="slds-text-title_caps">
+                                <div class="slds-truncate" title="Created Date">Created Date</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={quotes} for:item="quote">
+                            <tr key={quote.id}
+                                data-id={quote.id}
+                                onclick={handleRowClick}
+                                class="qlv-row slds-hint-parent">
+                                <td>
+                                    <div class="slds-truncate">
+                                        <a href="javascript:void(0)" class="slds-text-link" data-id={quote.id}>{quote.quoteNumber}</a>
+                                    </div>
+                                </td>
+                                <td><div class="slds-truncate" title={quote.account}>{quote.account}</div></td>
+                                <td><div class="slds-truncate" title={quote.status}>{quote.status}</div></td>
+                                <td><div class="slds-truncate" title={quote.createdAt}>{quote.createdAt}</div></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-align_absolute-center qlv-empty slds-m-top_xx-large">
+                <div class="slds-text-align_center">
+                    <lightning-icon
+                        icon-name="standard:quotes"
+                        size="large"
+                        alternative-text="No quotes">
+                    </lightning-icon>
+                    <p class="slds-text-heading_small slds-m-top_medium">No quotes yet</p>
+                    <p class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small">
+                        Submit a quote for approval to see it here.
+                    </p>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

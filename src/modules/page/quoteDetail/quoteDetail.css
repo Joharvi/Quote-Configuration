@@ -1,0 +1,49 @@
+:host {
+    display: block;
+    --qrd-sidebar-width: 360px;
+}
+
+.qrd-layout {
+    display: flex;
+    gap: var(--slds-g-spacing-4, 16px);
+    padding: var(--slds-g-spacing-4, 16px) 0;
+    align-items: flex-start;
+}
+
+.qrd-layout__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.qrd-layout__sidebar {
+    width: var(--qrd-sidebar-width);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-4, 16px);
+}
+
+.qrd-sidebar-card__title {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 8px);
+}
+
+.qrd-quick-links__footer {
+    padding-top: var(--slds-g-spacing-2, 8px);
+    border-top: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+}
+
+.qrd-slack-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 8px);
+    padding: var(--slds-g-spacing-4, 16px) 0;
+    text-align: center;
+}
+
+.qrd-issues {
+    display: block;
+    margin-bottom: var(--slds-g-spacing-3, 12px);
+}

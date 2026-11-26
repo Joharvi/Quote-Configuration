@@ -1,3 +1,5 @@
+import { clearSubmittedQuotes } from '../quotesStore/quotesStore';
+
 const STORAGE_KEY = 'proto-active-flow';
 
 export function getActiveFlowId() {
@@ -11,5 +13,6 @@ export function getActiveFlowId() {
 export function setActiveFlowId(id) {
     try {
         localStorage.setItem(STORAGE_KEY, id);
+        clearSubmittedQuotes();
     } catch { /* storage unavailable */ }
 }

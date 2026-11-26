@@ -4,35 +4,9 @@ import { getActiveFlowId, setActiveFlowId } from '../../data/flowConfig/flowConf
 import { clearQuoteData } from '../../data/productStore/productStore';
 import { closeQuoteSession } from '../../data/quoteSession/quoteSession';
 import { notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
+import { FLOWS } from '../../data/flowsConfig/flowsConfig';
 
 const BAR_HEIGHT = 48;
-
-const FLOWS = [
-    {
-        id: 'version-a',
-        label: 'Version A',
-        subtitle: 'Tenant & fulfillment configuration in product selection step',
-        entryPath: '/opportunities',
-    },
-    {
-        id: 'version-b',
-        label: 'Version B',
-        subtitle: 'Tenant Configuration as a dedicated step after product selection',
-        entryPath: '/opportunities',
-    },
-    {
-        id: 'version-c',
-        label: 'Version C',
-        subtitle: 'Products auto-assign default org; inline tenant editing with Slack downgrade warning',
-        entryPath: '/opportunities',
-    },
-    {
-        id: 'version-d',
-        label: 'Version D',
-        subtitle: 'Dropdown action menu per product row — clearer labels for new users',
-        entryPath: '/opportunities',
-    },
-];
 
 export default class FlowNavigator extends LightningElement {
     @track isExpanded = false;

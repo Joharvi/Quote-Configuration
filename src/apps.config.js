@@ -24,8 +24,8 @@ export const apps = [
     variant: 'standard',
     icon: 'utility:home',
     pathPrefix: '/app',
-    defaultPath: '/app/quote/record',
-    pages: ['quoteRecord', 'accounts', 'opportunities', 'leads', 'reports', 'dashboards', 'productBundles', 'home', 'icons', 'contacts'],
+    defaultPath: '/app',
+    pages: ['home', 'accounts', 'opportunities', 'contacts'],
   },
   {
     id: 'console',

@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.qlv-row {
+    cursor: pointer;
+}
+
+.qlv-empty {
+    padding-top: var(--slds-g-spacing-12, 48px);
+}
