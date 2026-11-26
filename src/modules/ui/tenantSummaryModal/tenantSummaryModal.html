@@ -1,0 +1,101 @@
+<template>
+    <lightning-modal-header label="Tenant Configuration Overview">
+    </lightning-modal-header>
+
+    <lightning-modal-body>
+        <div class="tsm-body">
+
+            <p class="tsm-description">Review and update tenant assignments across all products in this quote.</p>
+
+            <div class="tsm-table-wrap">
+                <table
+                    class="slds-table slds-table_fixed-layout tsm-table"
+                    role="grid"
+                    aria-label="Tenant assignments">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="slds-text-title_caps tsm-col-product" scope="col">
+                                <div class="slds-truncate" title="Product">Product</div>
+                            </th>
+                            <th class="slds-text-title_caps tsm-col-tenant" scope="col">
+                                <div class="slds-truncate" title="Tenant">Tenant</div>
+                            </th>
+                            <th class="tsm-col-actions" scope="col">
+                                <span class="slds-assistive-text">Actions</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={productRows} for:item="row">
+                            <tr key={row.id} class={row.rowClass} role="row">
+
+                                <!-- Product name cell -->
+                                <td role="gridcell">
+                                    <template lwc:if={row.isChild}>
+                                        <div class="slds-media slds-media_center tsm-product-cell tsm-product-cell_child">
+                                            <div class="slds-media__figure">
+                                                <lightning-icon
+                                                    icon-name="utility:level_down"
+                                                    size="x-small"
+                                                    alternative-text="Extra tenant"
+                                                    class="tsm-child-icon">
+                                                </lightning-icon>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <span class="tsm-product-name tsm-product-name_child">{row.name}</span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="slds-media slds-media_center tsm-product-cell">
+                                            <template lwc:if={row.showWarning}>
+                                                <div class="slds-media__figure">
+                                                    <lightning-icon
+                                                        icon-name="utility:warning"
+                                                        size="x-small"
+                                                        alternative-text="Not configured"
+                                                        class="tsm-warning-icon">
+                                                    </lightning-icon>
+                                                </div>
+                                            </template>
+                                            <div class="slds-media__body">
+                                                <span class="tsm-product-name">{row.name}</span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </td>
+
+                                <!-- Tenant cell -->
+                                <td role="gridcell">
+                                    <span class={row.tenantClass}>{row.tenantDisplay}</span>
+                                </td>
+
+                                <!-- Actions cell -->
+                                <td role="gridcell" class="tsm-col-actions">
+                                    <lightning-button-icon
+                                        icon-name="utility:edit"
+                                        variant="border"
+                                        alternative-text="Edit tenant"
+                                        title="Edit tenant"
+                                        data-id={row.id}
+                                        onclick={handleEditRow}>
+                                    </lightning-button-icon>
+                                </td>
+
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button
+            label="Close"
+            variant="neutral"
+            onclick={handleClose}>
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

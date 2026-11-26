@@ -25,7 +25,7 @@
                             <lightning-button label="Success Request" variant="neutral"></lightning-button>
                             <lightning-button label="Clone (w/Products)" variant="neutral"></lightning-button>
                             <lightning-button label="Create PSA" variant="neutral"></lightning-button>
-                            <lightning-button label="Create Quote" variant="neutral" onclick={handleCreateQuote}></lightning-button>
+                            <lightning-button label="Create Quote" variant="neutral" onclick={handleCreateQuote} class="opp-create-quote-pulse"></lightning-button>
                             <lightning-button-icon
                                 icon-name="utility:down"
                                 variant="border-filled"
@@ -233,7 +233,8 @@
                                                                     <lightning-button-icon
                                                                         icon-name="utility:edit"
                                                                         variant="bare"
-                                                                        size="x-small"
+                                                                        size="default"
+                                                                        class="opp-detail__icon"
                                                                         alternative-text="Edit Oportunity Name">
                                                                     </lightning-button-icon>
                                                                 </div>
@@ -247,7 +248,8 @@
                                                                 <lightning-button-icon
                                                                     icon-name="utility:info"
                                                                     variant="bare"
-                                                                    size="x-small"
+                                                                    size="default"
+                                                                    class="opp-detail__icon"
                                                                     alternative-text="OTV information">
                                                                 </lightning-button-icon>
                                                             </div>
@@ -257,7 +259,8 @@
                                                                     <lightning-button-icon
                                                                         icon-name="utility:edit"
                                                                         variant="bare"
-                                                                        size="x-small"
+                                                                        size="default"
+                                                                        class="opp-detail__icon"
                                                                         alternative-text="Edit OTV">
                                                                     </lightning-button-icon>
                                                                 </div>
@@ -294,7 +297,8 @@
                                                                     <lightning-button-icon
                                                                         icon-name="utility:edit"
                                                                         variant="bare"
-                                                                        size="x-small"
+                                                                        size="default"
+                                                                        class="opp-detail__icon"
                                                                         alternative-text="Edit Decision Making Process">
                                                                     </lightning-button-icon>
                                                                 </div>
@@ -323,7 +327,8 @@
                                                                     <lightning-button-icon
                                                                         icon-name="utility:edit"
                                                                         variant="bare"
-                                                                        size="x-small"
+                                                                        size="default"
+                                                                        class="opp-detail__icon"
                                                                         alternative-text="Edit Unique Business Value">
                                                                     </lightning-button-icon>
                                                                 </div>
@@ -511,8 +516,8 @@
                                                                     alternative-text="Log a Call">
                                                                 </lightning-icon>
                                                             </div>
-                                                            <div class="slds-media__body">
-                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                                            <div class="slds-media__body opp-timeline__body">
+                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger opp-timeline__trigger">
                                                                     <div class="slds-grid slds-grid_vertical-align-center">
                                                                         <a href="javascript:void(0)" class="slds-text-link_bold">Mobile Conversation on Monday</a>
                                                                     </div>
@@ -527,7 +532,7 @@
                                                                         </lightning-button-icon>
                                                                     </div>
                                                                 </div>
-                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small">
+                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small opp-timeline__body-text">
                                                                     <a href="javascript:void(0)" class="slds-text-link">You</a>
                                                                     logged a call with
                                                                     <a href="javascript:void(0)" class="slds-text-link">Adam Chan</a>
@@ -557,8 +562,8 @@
                                                                     alternative-text="Event">
                                                                 </lightning-icon>
                                                             </div>
-                                                            <div class="slds-media__body">
-                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                                            <div class="slds-media__body opp-timeline__body">
+                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger opp-timeline__trigger">
                                                                     <div class="slds-grid slds-grid_vertical-align-center opp-activity__event-title">
                                                                         <a href="javascript:void(0)" class="slds-text-link_bold">EBC Follow-up Call</a>
                                                                         <lightning-icon
@@ -578,7 +583,7 @@
                                                                         </lightning-button-icon>
                                                                     </div>
                                                                 </div>
-                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small">
+                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small opp-timeline__body-text">
                                                                     <a href="javascript:void(0)" class="slds-text-link">You</a>
                                                                     created an event with
                                                                     <a href="javascript:void(0)" class="slds-text-link">Name</a>
@@ -608,8 +613,8 @@
                                                                     alternative-text="Task">
                                                                 </lightning-icon>
                                                             </div>
-                                                            <div class="slds-media__body">
-                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                                            <div class="slds-media__body opp-timeline__body">
+                                                                <div class="slds-grid slds-grid_align-spread slds-timeline__trigger opp-timeline__trigger">
                                                                     <div class="slds-grid slds-grid_vertical-align-center">
                                                                         <a href="javascript:void(0)" class="slds-text-link_bold">Review Proposals with Charlie Gomez</a>
                                                                     </div>
@@ -624,7 +629,7 @@
                                                                         </lightning-button-icon>
                                                                     </div>
                                                                 </div>
-                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small">
+                                                                <p class="slds-m-horizontal_xx-small slds-text-body_small opp-timeline__body-text">
                                                                     <a href="javascript:void(0)" class="slds-text-link">You</a>
                                                                     created a task with
                                                                     <a href="javascript:void(0)" class="slds-text-link">Charlie Gomez</a>

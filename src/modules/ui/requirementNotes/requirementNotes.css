@@ -1,0 +1,375 @@
+/* ============================================================
+   Host — fixed full-height left panel
+   ============================================================ */
+
+:host {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 500;
+    pointer-events: none;
+}
+
+/* ============================================================
+   Panel shell
+   ============================================================ */
+
+.rn-panel {
+    pointer-events: all;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 76px;
+    overflow: hidden;
+
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    border-right: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.09);
+
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Account for flowNavigator bar above */
+    padding-top: var(--fn-bar-height, 48px);
+    box-sizing: border-box;
+}
+
+.rn-panel_expanded {
+    width: 248px;
+}
+
+/* Left accent gradient — agentic touch */
+.rn-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        var(--slds-g-color-brand-base-50, #0176d3) 0%,
+        #396547 45%,
+        #1ab9ff 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+.rn-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-2, 0.5rem);
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+}
+
+.rn-header__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+}
+
+.rn-header__title {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-1, #1d1d1d);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.03em;
+}
+
+/* Animated pulse dot — agentic indicator */
+.rn-header__pulse {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--slds-g-radius-border-circle, 9999px);
+    background-color: var(--slds-g-color-brand-base-50, #0176d3);
+    animation: rn-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes rn-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Toggle button */
+.rn-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--slds-g-spacing-7, 2rem);
+    height: var(--slds-g-spacing-7, 2rem);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    border: 1px solid var(--slds-g-color-border-2, #c9c9c9);
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--slds-g-color-on-surface-2, #3e3e3c);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rn-toggle:hover {
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    border-color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.rn-toggle:focus-visible {
+    outline: 2px solid var(--slds-g-color-brand-base-50, #0176d3);
+    outline-offset: 2px;
+}
+
+/* Collapsed: center the toggle */
+.rn-panel_collapsed .rn-header {
+    justify-content: center;
+    padding-inline: var(--slds-g-spacing-3, 0.75rem);
+}
+
+/* ============================================================
+   Scrollable content area
+   ============================================================ */
+
+.rn-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 0 var(--slds-g-spacing-3, 0.75rem);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--slds-g-color-border-1, #e5e5e5) transparent;
+}
+
+.rn-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.rn-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.rn-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--slds-g-color-border-1, #e5e5e5);
+    border-radius: 4px;
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+
+.rn-section {
+    padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-2, 0.5rem);
+}
+
+.rn-section_muted {
+    opacity: 0.7;
+}
+
+.rn-divider {
+    height: 1px;
+    background-color: var(--slds-g-color-border-1, #e5e5e5);
+    margin: 0 var(--slds-g-spacing-3, 0.75rem);
+}
+
+/* Section meta-label — uppercase, spaced, muted — agentic typography touch */
+.rn-label {
+    margin: 0 0 var(--slds-g-spacing-2, 0.5rem);
+    font-size: 10px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slds-g-color-on-surface-3, #706e6b);
+}
+
+/* ============================================================
+   Flow section
+   ============================================================ */
+
+.rn-flow-row {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    flex-wrap: wrap;
+    margin-bottom: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.rn-flow-badge {
+    display: inline-block;
+    padding: 1px var(--slds-g-spacing-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    background-color: var(--slds-g-color-brand-base-50, #0176d3);
+    color: #fff;
+    font-size: 10px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.rn-flow-name {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-1, #1d1d1d);
+}
+
+.rn-flow-desc {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--slds-g-color-on-surface-3, #706e6b);
+}
+
+/* ============================================================
+   Step section
+   ============================================================ */
+
+.rn-step-name {
+    margin: 0 0 var(--slds-g-spacing-1, 0.25rem);
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-on-surface-1, #1d1d1d);
+}
+
+.rn-step-desc {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--slds-g-color-on-surface-3, #706e6b);
+}
+
+.rn-no-reqs {
+    margin: 0;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--slds-g-color-on-surface-3, #706e6b);
+    line-height: 1.5;
+}
+
+/* ============================================================
+   Requirements list
+   ============================================================ */
+
+.rn-req-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.rn-req-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+}
+
+/* Monospace ID badge — agentic typography */
+.rn-req-id {
+    display: inline-block;
+    font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'Menlo', monospace;
+    font-size: 10px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    letter-spacing: 0.06em;
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+    background-color: color-mix(in srgb, var(--slds-g-color-brand-base-50, #0176d3) 8%, transparent);
+    padding: 1px 5px;
+    border-radius: var(--slds-g-radius-border-1, 2px);
+    align-self: flex-start;
+}
+
+.rn-req-signal {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--slds-g-color-on-surface-2, #3e3e3c);
+}
+
+/* ============================================================
+   Collapsed body
+   ============================================================ */
+
+.rn-collapsed-body {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    overflow: hidden;
+}
+
+.rn-collapsed-label {
+    font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'Menlo', monospace;
+    font-size: 10px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slds-g-color-on-surface-3, #706e6b);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.rn-collapsed-flow {
+    font-size: 10px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   Illustration — fixed at bottom
+   ============================================================ */
+
+.rn-illustration {
+    flex-shrink: 0;
+    overflow: hidden;
+    height: 72px;
+    border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    background-color: var(--slds-g-color-surface-2, #f3f3f3);
+    position: relative;
+}
+
+.rn-illustration__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.72;
+    transition: opacity 0.3s ease;
+}
+
+.rn-illustration:hover .rn-illustration__img {
+    opacity: 0.9;
+}
+
+/* Animation triggered on expand/collapse toggle */
+@keyframes rn-illus-wave {
+    0%   { transform: translateX(0)    scale(1);    opacity: 0.72; }
+    20%  { transform: translateX(-6px) scale(1.04); opacity: 1;    }
+    55%  { transform: translateX(4px)  scale(0.98); opacity: 0.85; }
+    80%  { transform: translateX(-2px) scale(1.01); opacity: 0.9;  }
+    100% { transform: translateX(0)    scale(1);    opacity: 0.72; }
+}
+
+.rn-illustration_animating .rn-illustration__img {
+    animation: rn-illus-wave 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}

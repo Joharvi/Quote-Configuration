@@ -16,7 +16,7 @@ export default class QuoteIssuesWidget extends LightningElement {
     /** Show the "Suggested Products" base button in the header. */
     @api showSuggestedProducts = false;
 
-    @track _expanded = true;
+    @track _expanded = false;
 
     /* ---- State derivation ---- */
 

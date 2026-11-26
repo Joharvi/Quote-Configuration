@@ -1,0 +1,99 @@
+<template>
+    <ui-quote-review-step
+        is-version-b={isVersionB}
+        submit-label="Submit for Approval"
+        onsaveexit={handleSaveExit}
+        oncancel={handleCancel}
+        onback={handleBack}
+        onsubmit={handleSubmit}
+        onnext={handleNext}>
+
+        <div slot="content" class="qrv-workspace">
+
+            <!-- Page title -->
+            <h1 class="qrv-title">Quote Summary&nbsp;&nbsp;:&nbsp;&nbsp;00003368</h1>
+
+            <!-- Quote Summary Card -->
+            <div class="qrv-card">
+
+                <!-- Header bar -->
+                <div class="qrv-card__header">
+                    <span class="qrv-card__header-label">Order Form</span>
+                </div>
+
+                <!-- Body -->
+                <div class="qrv-card__body">
+
+                    <!-- Row 1: Billing Name | Quote Number -->
+                    <div class="qrv-row qrv-row_2col">
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Billing Name</span>
+                            <span class="qrv-field__value">Vikrant Shukla</span>
+                        </div>
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Quote Number</span>
+                            <span class="qrv-field__value">00850071</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Billing Address | Offer Valid Through -->
+                    <div class="qrv-row qrv-row_2col">
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Billing Address</span>
+                            <span class="qrv-field__value qrv-field__value_multiline">
+                                <span>Test INFA Account Vtk</span>
+                                <span>Vikrant Shukla</span>
+                                <span>971 Village Green Dr</span>
+                                <span>Allen</span>
+                                <span>TX, 75013-3745</span>
+                                <span>US - United States</span>
+                            </span>
+                        </div>
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Offer Valid Through</span>
+                            <span class="qrv-field__value">9/30/2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Email Address | Quote Prepared By -->
+                    <div class="qrv-row qrv-row_2col">
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Email Address</span>
+                            <span class="qrv-field__value">vikrant.shukla@salesforce.com</span>
+                        </div>
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Quote Prepared By</span>
+                            <span class="qrv-field__value qrv-field__value_multiline">
+                                <span>Vikrant Shukla</span>
+                                <span>vikrant.shukla@salesforce.com</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Phone (single column) -->
+                    <div class="qrv-row">
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Phone</span>
+                            <span class="qrv-field__value">26789806682</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Company Address (single column, multiline) -->
+                    <div class="qrv-row">
+                        <div class="qrv-field">
+                            <span class="qrv-field__label">Company Address</span>
+                            <span class="qrv-field__value qrv-field__value_multiline">
+                                <span>971 Village Green Dr</span>
+                                <span>Allen</span>
+                                <span>TX, 75013-3745</span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </ui-quote-review-step>
+</template>

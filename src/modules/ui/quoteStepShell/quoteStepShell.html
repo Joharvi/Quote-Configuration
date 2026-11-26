@@ -1,0 +1,104 @@
+<template>
+    <div class="qsh-page">
+
+        <!-- Page Header — shared across all quote configurator steps -->
+        <ui-page-header
+            class="qsh-header"
+            variant="base"
+            icon-name="standard:quotes"
+            title="Quote Configurator"
+            meta-text="Quote: Q-00000 | Acme Corp NBA Core Edition | Approval Status: Quote Not Created"
+            label="Quote Configurator">
+            <div slot="actions">
+                <lightning-button-group>
+                    <lightning-button
+                        label="Save and Exit"
+                        variant="neutral"
+                        disabled={isSaving}
+                        onclick={handleSaveExit}>
+                    </lightning-button>
+                    <lightning-button label="Sales Support" variant="brand"></lightning-button>
+                </lightning-button-group>
+            </div>
+        </ui-page-header>
+
+        <!-- Body -->
+        <div class="qsh-body">
+
+            <!-- Progress Path — driven by currentStep + isVersionB -->
+            <div class="slds-path qsh-path" aria-label="Quote Configurator Progress">
+                <div class="slds-path__track">
+                    <div class="slds-grid slds-path__scroller-container qsh-path__scroller-container">
+                        <div class="slds-path__scroller qsh-path__scroller" role="application">
+                            <div class="slds-path__scroller_inner qsh-path__scroller-inner">
+                                <ul class="slds-path__nav qsh-path__nav" role="listbox" aria-orientation="horizontal">
+                                    <template for:each={pathSteps} for:item="step">
+                                        <li key={step.key} class={step.itemClass} role="presentation">
+                                            <a
+                                                class={step.linkClass}
+                                                href="javascript:void(0)"
+                                                role="option"
+                                                tabindex={step.tabIndex}
+                                                aria-selected={step.ariaSelected}
+                                                title={step.label}
+                                                data-path={step.path}
+                                                onclick={handleStepClick}>
+                                                <span class="slds-path__stage">
+                                                    <template lwc:if={step.isComplete}>
+                                                        <lightning-icon
+                                                            icon-name="utility:check"
+                                                            size="x-small"
+                                                            alternative-text="Completed">
+                                                        </lightning-icon>
+                                                    </template>
+                                                    <template lwc:if={step.isCurrent}>
+                                                        <span class="slds-assistive-text">Current Stage:</span>
+                                                    </template>
+                                                </span>
+                                                <span class="slds-path__title">{step.label}</span>
+                                            </a>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Issues — persistent across all steps, owned by shell -->
+            <template lwc:if={_showWidget}>
+                <ui-quote-issues-widget
+                    product-count={_productCount}
+                    issues={_issues}
+                    show-configure-tenant={_showConfigureTenantBtn}
+                    onconfiguretenant={handleConfigureTenant}>
+                </ui-quote-issues-widget>
+            </template>
+
+            <!-- Step content provided by the consuming page -->
+            <slot></slot>
+
+        </div>
+
+        <!-- Action Bar — consistent across all steps -->
+        <ui-quote-action-bar
+            cancel-label={cancelLabel}
+            back-label={_backLabel}
+            back-icon-name={backIconName}
+            save-label={saveLabel}
+            save-disabled={saveDisabled}
+            submit-label={submitLabel}
+            next-label={_nextLabel}
+            next-variant={nextVariant}
+            next-disabled={nextDisabled}
+            next-icon-name={nextIconName}
+            oncancel={handleCancel}
+            onback={handleBack}
+            onsave={handleSave}
+            onsubmit={handleSubmit}
+            onnext={handleNext}>
+        </ui-quote-action-bar>
+
+    </div>
+</template>

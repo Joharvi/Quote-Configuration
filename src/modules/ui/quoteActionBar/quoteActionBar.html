@@ -1,0 +1,44 @@
+<template>
+    <div class="qab">
+        <div class="qab__left">
+            <lightning-button
+                lwc:if={hasCancel}
+                label={cancelLabel}
+                variant="neutral"
+                onclick={handleCancel}>
+            </lightning-button>
+            <lightning-button
+                lwc:if={hasBack}
+                label={backLabel}
+                variant="neutral"
+                icon-name={backIconName}
+                icon-position="left"
+                onclick={handleBack}>
+            </lightning-button>
+        </div>
+        <div class="qab__right">
+            <lightning-button
+                lwc:if={hasSave}
+                label={saveLabel}
+                variant="neutral"
+                disabled={saveDisabled}
+                onclick={handleSave}>
+            </lightning-button>
+            <lightning-button
+                lwc:if={hasSubmit}
+                label={submitLabel}
+                variant="brand"
+                onclick={handleSubmit}>
+            </lightning-button>
+            <lightning-button
+                lwc:if={hasNext}
+                label={nextLabel}
+                variant={nextVariant}
+                disabled={nextDisabled}
+                icon-name={nextIconName}
+                icon-position="right"
+                onclick={handleNext}>
+            </lightning-button>
+        </div>
+    </div>
+</template>

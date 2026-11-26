@@ -1,0 +1,25 @@
+<template>
+    <ui-quote-step-shell
+        current-step="billing-information"
+        is-version-b={isVersionB}
+        is-saving={isSaving}
+        cancel-label={cancelLabel}
+        save-label={saveLabel}
+        save-disabled={saveDisabled}
+        next-label={nextLabel}
+        next-variant={nextVariant}
+        next-disabled={nextDisabled}
+        onsaveexit={handleSaveExit}
+        oncancel={handleCancel}
+        onback={handleBack}
+        onsave={handleSave}
+        onnext={handleNext}>
+
+        <div class="qbs-step-content">
+            <slot name="header"></slot>
+            <slot name="content"></slot>
+            <slot name="footer-hint"></slot>
+        </div>
+
+    </ui-quote-step-shell>
+</template>

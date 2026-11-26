@@ -1,0 +1,106 @@
+/* ── Local reference values ── */
+:host {
+    /* 12px label size: no SLDS font-scale step maps to 12px; intentional local value */
+    --qrv-label-font-size: 12px;
+    /* 130px label column per design; no SLDS sizing hook maps to this */
+    --qrv-label-width: 130px;
+    --qrv-field-line-height: 18px;
+    /* 32px title line-height and 40px header height: no SLDS hook maps to these */
+    --qrv-title-line-height: 32px;
+    --qrv-header-height: 40px;
+}
+
+/* ── Workspace ── */
+.qrv-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-4, 16px);
+    font-family: var(--slds-g-font-family-base, "SF Pro", "Segoe UI", sans-serif);
+}
+
+/* ── Page title ── */
+.qrv-title {
+    margin: 0;
+    font-size: var(--slds-g-font-scale-4, 24px);
+    font-weight: var(--slds-g-font-weight-4, 400);
+    line-height: var(--qrv-title-line-height);
+    color: var(--slds-g-color-on-surface-3, #001e5b);
+}
+
+/* ── Card shell ── */
+.qrv-card {
+    overflow: hidden;
+    /* 1px border: no SLDS hook for border-width; intentional local value */
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #d1d1d1);
+    border-radius: var(--slds-g-radius-border-3, 12px);
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+}
+
+/* ── Card header bar ── */
+.qrv-card__header {
+    display: flex;
+    align-items: center;
+    min-height: var(--qrv-header-height);
+    /* 10px vertical padding per design; no SLDS spacing hook maps to 10px */
+    padding: 10px var(--slds-g-spacing-4, 16px);
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+}
+
+.qrv-card__header-label {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+/* ── Card body ── */
+.qrv-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 12px);
+    /* 20px side/bottom padding per design; no SLDS spacing hook maps to 20px */
+    padding: var(--slds-g-spacing-2, 8px) 20px 20px;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+}
+
+/* ── Field rows ── */
+.qrv-row {
+    display: flex;
+}
+
+.qrv-row_2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--slds-g-spacing-3, 12px);
+}
+
+/* ── Individual field (label + value) ── */
+.qrv-field {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--slds-g-spacing-4, 16px);
+}
+
+.qrv-field__label {
+    flex-shrink: 0;
+    width: var(--qrv-label-width);
+    text-align: right;
+    font-size: var(--qrv-label-font-size);
+    font-weight: var(--slds-g-font-weight-4, 400);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    line-height: var(--qrv-field-line-height);
+    padding-top: 1px; /* optical alignment with value baseline */
+}
+
+.qrv-field__value {
+    flex: 1 0 0;
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    line-height: var(--qrv-field-line-height);
+}
+
+/* Multiline values stack each line vertically */
+.qrv-field__value_multiline {
+    display: flex;
+    flex-direction: column;
+}

@@ -1,0 +1,119 @@
+<template>
+    <ui-quote-step-shell
+        current-step="pricing"
+        is-version-b={isVersionB}
+        next-disabled={isEmpty}
+        onsaveexit={handleSaveExit}
+        onback={handleBack}
+        onnext={handleCreateQuote}>
+
+        <!-- EMPTY STATE -->
+        <template lwc:if={isEmpty}>
+            <div class="qpr-empty">
+                <div class="qpr-empty__icon">
+                    <lightning-icon
+                        icon-name="utility:cart"
+                        size="large"
+                        alternative-text="No products selected">
+                    </lightning-icon>
+                </div>
+                <h2 class="qpr-empty__heading">No Products Selected</h2>
+                <p class="qpr-empty__sub">Go back to Product Selection to add products to your quote before pricing.</p>
+                <lightning-button
+                    label="Go to Product Selection"
+                    variant="brand"
+                    onclick={handleBack}>
+                </lightning-button>
+            </div>
+        </template>
+
+        <!-- PRICING CONTENT -->
+        <template lwc:else>
+            <div class="qpr-step-content">
+
+            <!-- Inputs Toolbar -->
+            <div class="qpr-toolbar">
+                <lightning-input
+                    type="date"
+                    label="Service Start Date"
+                    value={_startDate}
+                    required
+                    class="qpr-toolbar__date-field"
+                    onchange={handleStartDateChange}>
+                </lightning-input>
+                <lightning-input
+                    type="number"
+                    label="Term"
+                    value={_termMonths}
+                    required
+                    min="1"
+                    max="120"
+                    step="1"
+                    class="qpr-toolbar__term-field"
+                    onchange={handleTermChange}>
+                </lightning-input>
+                <lightning-input
+                    type="date"
+                    label="Valid Until Date"
+                    value={_validUntilDate}
+                    required
+                    class="qpr-toolbar__date-field"
+                    onchange={handleValidUntilDateChange}>
+                </lightning-input>
+                <lightning-input
+                    type="checkbox"
+                    label="Eligible for Auto Roll"
+                    checked={_autoRenew}
+                    onchange={handleAutoRenewChange}>
+                </lightning-input>
+                <lightning-input
+                    type="checkbox"
+                    label="Bypass Special Term Defaults"
+                    checked={_bypassSpecialTerms}
+                    onchange={handleBypassSpecialTermsChange}>
+                </lightning-input>
+
+                <!-- Spacer pushes actions to the right; buttons bottom-align
+                     with inputs via the parent's align-items: flex-end -->
+                <div class="qpr-toolbar__spacer"></div>
+
+                <div class="qpr-toolbar__actions">
+                    <lightning-button-menu
+                        label="More"
+                        icon-position="right"
+                        variant="border"
+                        alternative-text="More actions"
+                        menu-alignment="right">
+                        <lightning-menu-item value="recalculate" label="Recalculate"></lightning-menu-item>
+                        <lightning-menu-item value="export" label="Export to PDF"></lightning-menu-item>
+                        <lightning-menu-item value="clone" label="Clone Quote"></lightning-menu-item>
+                    </lightning-button-menu>
+                    <lightning-button
+                        label="Update"
+                        variant="brand">
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- Quote Lines Table + Grand Total -->
+            <div class="qpr-table-panel">
+                <div class="qpr-table-wrap">
+                    <lightning-datatable
+                        key-field="id"
+                        data={quoteLines}
+                        columns={_columns}
+                        column-widths-mode="auto"
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+                <div class="qpr-total-bar">
+                    <span class="qpr-total-bar__label">Grand Total</span>
+                    <span class="qpr-total-bar__value">{grandTotalFormatted}</span>
+                </div>
+            </div>
+
+            </div><!-- /qpr-step-content -->
+        </template>
+
+    </ui-quote-step-shell>
+</template>

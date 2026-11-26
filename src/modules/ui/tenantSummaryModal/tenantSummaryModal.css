@@ -1,0 +1,82 @@
+.tsm-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-4, 1rem);
+}
+
+.tsm-description {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    margin: 0;
+    line-height: var(--slds-g-font-line-height-2, 1.375);
+}
+
+/* ---- Table ---- */
+
+.tsm-table-wrap {
+    overflow-x: auto;
+}
+
+.tsm-table {
+    /* full table width; no SLDS sizing hook equivalent for 100% */
+    width: 100%;
+    font-size: var(--slds-g-font-size-base, 13px);
+}
+
+.tsm-col-product {
+    /* ~55% — takes the bulk of the modal width */
+    width: 55%;
+}
+
+.tsm-col-tenant {
+    /* remaining space */
+}
+
+.tsm-col-actions {
+    width: var(--slds-g-sizing-10, 3rem);
+}
+
+/* ---- Cells ---- */
+
+.tsm-product-cell {
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.tsm-product-cell_child {
+    padding-left: var(--slds-g-spacing-5, 1.5rem);
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.tsm-child-icon {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.tsm-warning-icon {
+    color: var(--slds-g-color-warning-1, #8c4b02);
+}
+
+.tsm-product-name {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+.tsm-product-name_child {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    font-style: italic;
+}
+
+.tsm-row_child td {
+    background-color: var(--slds-g-color-surface-container-1, #f9f9f9);
+}
+
+/* ---- Tenant label ---- */
+
+.tsm-tenant-label {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+.tsm-tenant-label_empty {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    font-style: italic;
+}

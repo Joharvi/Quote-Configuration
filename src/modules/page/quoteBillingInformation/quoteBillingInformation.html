@@ -1,0 +1,323 @@
+<template>
+    <ui-quote-billing-step
+        is-version-b={isVersionB}
+        onsaveexit={handleSaveExit}
+        oncancel={handleCancel}
+        onback={handleBack}
+        onnext={handleNext}>
+
+        <div slot="content" class="bi-workspace">
+
+            <!-- ══ Row 1: Billing Profile | Billing Information ══ -->
+
+            <!-- Billing Profile -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Billing Profile</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <!-- Account Name lookup -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Account Name</span>
+                            <div class="bi-lookup">
+                                <lightning-input
+                                    class="bi-lookup__input"
+                                    label="Account Name"
+                                    variant="label-hidden"
+                                    value="Acme Corp">
+                                </lightning-input>
+                                <lightning-button-icon
+                                    class="bi-lookup__icon"
+                                    icon-name="utility:clear"
+                                    variant="bare"
+                                    size="small"
+                                    alternative-text="Clear account name">
+                                </lightning-button-icon>
+                            </div>
+                        </div>
+                        <!-- Billing Company Name (read-only) -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Billing Company Name</span>
+                            <div class="bi-field__readonly">Acme Corporation</div>
+                        </div>
+                    </div>
+                    <div class="bi-field-grid">
+                        <!-- Sold To Account (link) -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Sold To Account</span>
+                            <a href="javascript:void(0)" class="bi-link">Acme Corp — Sales</a>
+                        </div>
+                        <!-- Legal Company Name (read-only) -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Legal Company Name</span>
+                            <div class="bi-field__readonly">Acme Corporation, Inc.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Information -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Billing Information</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <lightning-input
+                            label="Order Prebill Days"
+                            type="number"
+                            value="30"
+                            min="0">
+                        </lightning-input>
+                        <lightning-combobox
+                            label="Billing Language"
+                            value="English"
+                            options={billingLanguageOptions}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Invoice Dispatch Method"
+                            value="Email"
+                            options={invoiceDispatchOptions}>
+                        </lightning-combobox>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ Row 2: Billing Contact | Shipping Address ══ -->
+
+            <!-- Billing Contact -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Billing Contact</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <!-- Contact lookup with circular search button -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Contact</span>
+                            <div class="bi-lookup">
+                                <lightning-input
+                                    class="bi-lookup__input"
+                                    label="Contact"
+                                    variant="label-hidden"
+                                    placeholder="Search Contacts...">
+                                </lightning-input>
+                                <lightning-button-icon
+                                    class="bi-lookup__circle-btn"
+                                    icon-name="utility:search"
+                                    variant="border-filled"
+                                    size="small"
+                                    alternative-text="Search contacts">
+                                </lightning-button-icon>
+                            </div>
+                            <a href="javascript:void(0)" class="bi-link">New Contact</a>
+                        </div>
+                        <!-- Billing Email -->
+                        <lightning-input
+                            label="Billing Email"
+                            type="email"
+                            placeholder="Enter email">
+                        </lightning-input>
+                    </div>
+                    <!-- Phone / Fax -->
+                    <div class="bi-field-grid">
+                        <lightning-input label="Bill To Phone" type="tel"></lightning-input>
+                        <lightning-input label="Bill To Fax" type="tel"></lightning-input>
+                    </div>
+                    <!-- Street / City -->
+                    <div class="bi-field-grid">
+                        <lightning-input label="Bill To Street"></lightning-input>
+                        <lightning-input label="City"></lightning-input>
+                    </div>
+                    <!-- State / Zip -->
+                    <div class="bi-field-grid">
+                        <lightning-input label="State/Province"></lightning-input>
+                        <lightning-input label="Zip/Postal Code"></lightning-input>
+                    </div>
+                    <!-- Country (left only) -->
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Country"
+                            value="US"
+                            options={countryOptions}>
+                        </lightning-combobox>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Shipping Address</h2>
+                </div>
+                <div class="bi-card__body">
+                    <!-- Same as Billing checkbox + Shipping Street -->
+                    <div class="bi-field-grid">
+                        <lightning-input
+                            type="checkbox"
+                            label="Same as Billing"
+                            checked={sameAsBilling}>
+                        </lightning-input>
+                        <lightning-input label="Shipping Street"></lightning-input>
+                    </div>
+                    <!-- City / State -->
+                    <div class="bi-field-grid">
+                        <lightning-input label="City"></lightning-input>
+                        <lightning-input label="State/Province"></lightning-input>
+                    </div>
+                    <!-- Zip / Country -->
+                    <div class="bi-field-grid">
+                        <lightning-input label="Zip/Postal Code"></lightning-input>
+                        <lightning-combobox
+                            label="Country"
+                            value="US"
+                            options={countryOptions}>
+                        </lightning-combobox>
+                    </div>
+                    <!-- Open space (reference design retains it) -->
+                    <div class="bi-card__spacer"></div>
+                    <!-- Address and Tax Validator button -->
+                    <div class="bi-btn-row">
+                        <lightning-button
+                            label="Address and Tax Validator"
+                            variant="neutral"
+                            icon-name="utility:check"
+                            icon-position="left">
+                        </lightning-button>
+                        <lightning-button-icon
+                            icon-name="utility:info"
+                            variant="bare"
+                            size="small"
+                            alternative-text="More information about address validation">
+                        </lightning-button-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ Row 3: Billing Frequency | Tax Information ══ -->
+
+            <!-- Billing Frequency -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Billing Frequency</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Billing Frequency (per year)"
+                            value="Annual"
+                            options={billingFrequencyOptions}>
+                        </lightning-combobox>
+                        <lightning-input label="Reason for Less Than Annual Billing"></lightning-input>
+                    </div>
+                    <div class="bi-btn-row">
+                        <lightning-button
+                            label="Billing Frequency Special Term"
+                            variant="neutral">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Information -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Tax Information</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Tax Registration Exemption Reason"
+                            value="none"
+                            options={taxExemptionOptions}>
+                        </lightning-combobox>
+                        <lightning-input label="Business Type"></lightning-input>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ Row 4: Contract & Invoice | Renewals Information ══ -->
+
+            <!-- Contract & Invoice -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Contract &amp; Invoice</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <!-- Term (Months) — read-only -->
+                        <div class="bi-field">
+                            <span class="bi-field__label">Term (Months)</span>
+                            <div class="bi-field__readonly">12</div>
+                        </div>
+                        <lightning-combobox
+                            label="Payment Method"
+                            value="Check"
+                            options={paymentMethodOptions}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Payment Term"
+                            value="Net30"
+                            options={paymentTermOptions}>
+                        </lightning-combobox>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Renewals Information -->
+            <div class="bi-card">
+                <div class="bi-card__header">
+                    <h2 class="bi-card__title">Renewals Information</h2>
+                </div>
+                <div class="bi-card__body">
+                    <div class="bi-field-grid">
+                        <lightning-combobox
+                            label="Auto Renew"
+                            value="Yes"
+                            options={autoRenewOptions}>
+                        </lightning-combobox>
+                        <lightning-input label="Reason to Not Auto Renew"></lightning-input>
+                    </div>
+                    <div class="bi-field-grid">
+                        <!-- Renewal Term (Months) — read-only with info icon -->
+                        <div class="bi-field">
+                            <div class="bi-field__label-row">
+                                <span class="bi-field__label">Renewal Term (Months)</span>
+                                <lightning-button-icon
+                                    icon-name="utility:info"
+                                    variant="bare"
+                                    size="x-small"
+                                    alternative-text="Information about Renewal Term">
+                                </lightning-button-icon>
+                            </div>
+                            <div class="bi-field__readonly">12</div>
+                        </div>
+                        <!-- Renewal Uplift % — read-only with info icon -->
+                        <div class="bi-field">
+                            <div class="bi-field__label-row">
+                                <span class="bi-field__label">Renewal Uplift %</span>
+                                <lightning-button-icon
+                                    icon-name="utility:info"
+                                    variant="bare"
+                                    size="x-small"
+                                    alternative-text="Information about Renewal Uplift">
+                                </lightning-button-icon>
+                            </div>
+                            <div class="bi-field__readonly">0.00%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </ui-quote-billing-step>
+</template>

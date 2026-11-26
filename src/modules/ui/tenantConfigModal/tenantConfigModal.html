@@ -13,12 +13,12 @@
                 alternative-text="Warning"
                 class="tcm-notification__icon">
             </lightning-icon>
-            <p class="tcm-notification__text">Opened by: Add to Quote — {productName}</p>
+            <p class="tcm-notification__text">{notificationText}</p>
         </div>
 
-        <!-- Guidance text — visible only before a mode is chosen -->
-        <template lwc:if={showGuidance}>
-            <p class="tcm-guidance">Choose where this product lives. Add it to an existing org or create a new one.</p>
+        <!-- Modal description — persistent subtitle set by the caller -->
+        <template lwc:if={modalDescription}>
+            <p class="tcm-description">{modalDescription}</p>
         </template>
 
         <!-- Assignment mode radio group -->
@@ -35,13 +35,192 @@
 
         <!-- Validation error (fires only after a failed Confirm attempt) -->
         <template lwc:if={showValidationError}>
-            <p class="tcm-error" role="alert" aria-live="assertive">Please select an assignment option before confirming.</p>
+            <p class="tcm-error" role="alert" aria-live="assertive">Please complete all required fields before confirming.</p>
         </template>
 
-        <!-- ── Net-new coming soon ──────────────────────────────── -->
+        <!-- ── Net-new form ──────────────────────────────────────── -->
         <template lwc:if={showNetNew}>
-            <div class="tcm-net-new" role="status">
-                <p class="tcm-net-new__text">Coming soon — provisioning a net-new org is not available yet.</p>
+            <div class="tcm-net-new-form">
+
+                <!-- Step 1: pick the environment type -->
+                <lightning-combobox
+                    name="netNewProviderType"
+                    label="Environment Type"
+                    placeholder="— Select environment type —"
+                    options={netNewProviderOptions}
+                    value={netNewProviderType}
+                    required
+                    onchange={handleNetNewProviderChange}
+                    class="tcm-net-new-field">
+                </lightning-combobox>
+
+                <!-- Step 2: provider-specific fields (shown after a type is chosen) -->
+
+                <!-- Force.com -->
+                <template lwc:if={showNetNewForceCom}>
+                    <lightning-input
+                        label="Org Name"
+                        required
+                        value={netNewOrgName}
+                        placeholder="Acme Corp Production"
+                        onchange={handleNetNewOrgNameChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Org ID"
+                        required
+                        value={netNewOrgId}
+                        placeholder="e.g. 00D000000000001EAA"
+                        onchange={handleNetNewOrgIdChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                </template>
+
+                <!-- Slack Business+ / Standard -->
+                <template lwc:if={showNetNewSlackStandard}>
+                    <lightning-input
+                        label="Org Name"
+                        required
+                        value={netNewOrgName}
+                        placeholder="Acme Corp"
+                        onchange={handleNetNewOrgNameChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Customer Email"
+                        type="email"
+                        required
+                        value={netNewCustomerEmail}
+                        placeholder="owner@company.com"
+                        onchange={handleNetNewEmailChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Subdomain (auto-generated)"
+                        value={netNewSubdomain}
+                        read-only
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <div class="tcm-info-note" role="note">
+                        <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info" class="tcm-info-note__icon"></lightning-icon>
+                        <p class="tcm-info-note__text">The customer receives a "Welcome to Slack" email. The new team can take 24–72 hours to appear in the tenant viewer.</p>
+                    </div>
+                </template>
+
+                <!-- Slack Enterprise Grid -->
+                <template lwc:if={showNetNewSlackGrid}>
+                    <lightning-input
+                        label="Organization Name"
+                        required
+                        value={netNewOrgName}
+                        placeholder="Acme Corp"
+                        onchange={handleNetNewOrgNameChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Customer Email"
+                        type="email"
+                        required
+                        value={netNewCustomerEmail}
+                        placeholder="primary-owner@company.com"
+                        onchange={handleNetNewEmailChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Subdomain (auto-generated)"
+                        value={netNewSubdomain}
+                        read-only
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <div class="tcm-info-note" role="note">
+                        <lightning-icon icon-name="utility:info" size="x-small" alternative-text="Info" class="tcm-info-note__icon"></lightning-icon>
+                        <p class="tcm-info-note__text">After saving, open Tenant Manager to link workspaces. Set the Grid Shell and assign Child workspaces with Parent Team Name = Grid Shell.</p>
+                    </div>
+                </template>
+
+                <!-- Spiff -->
+                <template lwc:if={showNetNewSpiff}>
+                    <p class="tcm-net-new-form__subtitle">All five fields are required. The tenant must be fully populated for the quote to convert.</p>
+                    <lightning-input
+                        label="Organization Name"
+                        required
+                        value={netNewOrgName}
+                        placeholder="Acme Corp - Sales Department"
+                        onchange={handleNetNewOrgNameChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Spiff Admin Email"
+                        type="email"
+                        required
+                        value={netNewAdminEmail}
+                        placeholder="admin@company.com"
+                        onchange={handleNetNewAdminEmailChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <div class="tcm-net-new-form__row">
+                        <lightning-input
+                            label="Admin First Name"
+                            required
+                            value={netNewAdminFirstName}
+                            onchange={handleNetNewFirstNameChange}
+                            class="tcm-net-new-field">
+                        </lightning-input>
+                        <lightning-input
+                            label="Admin Last Name"
+                            required
+                            value={netNewAdminLastName}
+                            onchange={handleNetNewLastNameChange}
+                            class="tcm-net-new-field">
+                        </lightning-input>
+                    </div>
+                    <lightning-radio-group
+                        name="spiffRegion"
+                        label="Region"
+                        options={regionOptions}
+                        value={netNewRegion}
+                        type="radio"
+                        required
+                        onchange={handleNetNewRegionChange}
+                        class="tcm-net-new-field tcm-radio-group">
+                    </lightning-radio-group>
+                </template>
+
+                <!-- Other fulfillment providers -->
+                <template lwc:if={showNetNewOther}>
+                    <lightning-input
+                        label="Org Name"
+                        value={netNewOrgName}
+                        placeholder="Acme Corp"
+                        onchange={handleNetNewOrgNameChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-radio-group
+                        name="otherRegion"
+                        label="Region"
+                        options={regionOptions}
+                        value={netNewRegion}
+                        type="radio"
+                        required
+                        onchange={handleNetNewRegionChange}
+                        class="tcm-net-new-field tcm-radio-group">
+                    </lightning-radio-group>
+                    <lightning-input
+                        label="OB Account ID (Org ID)"
+                        value={netNewObAccountId}
+                        onchange={handleNetNewObAccountIdChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <lightning-input
+                        label="Admin Email"
+                        type="email"
+                        value={netNewAdminEmail}
+                        onchange={handleNetNewAdminEmailChange}
+                        class="tcm-net-new-field">
+                    </lightning-input>
+                    <p class="tcm-alloc-note">Region is required, plus either OB Account ID or Admin Email.</p>
+                </template>
+
             </div>
         </template>
 
@@ -82,10 +261,13 @@
                                     <span class="slds-assistive-text">Selection</span>
                                 </th>
                                 <th scope="col">
+                                    <div class="slds-truncate slds-text-title_caps" title="Name">Name</div>
+                                </th>
+                                <th scope="col">
                                     <div class="slds-truncate slds-text-title_caps" title="Org ID">Org ID</div>
                                 </th>
                                 <th scope="col">
-                                    <div class="slds-truncate slds-text-title_caps" title="Environment">Environment</div>
+                                    <div class="slds-truncate slds-text-title_caps" title="Type">Type</div>
                                 </th>
                                 <th scope="col">
                                     <div class="slds-truncate slds-text-title_caps" title="Host / Region">Host / Region</div>
@@ -109,10 +291,13 @@
                                         </lightning-input>
                                     </td>
                                     <td role="gridcell">
+                                        <div class="slds-truncate" title={org.name}>{org.name}</div>
+                                    </td>
+                                    <td role="gridcell">
                                         <div class="slds-truncate" title={org.orgId}>{org.orgId}</div>
                                     </td>
                                     <td role="gridcell">
-                                        <div class="slds-truncate" title={org.environment}>{org.environment}</div>
+                                        <div class="slds-truncate" title={org.type}>{org.type}</div>
                                     </td>
                                     <td role="gridcell">
                                         <div class="slds-truncate" title={org.region}>{org.region}</div>
@@ -125,6 +310,28 @@
                         </tbody>
                     </table>
                 </div>
+
+                <!-- B-13 Slack downgrade warning -->
+                <template lwc:if={showSlackDowngradeWarning}>
+                    <div class="tcm-downgrade-warning" role="alert">
+                        <div class="tcm-downgrade-warning__header">
+                            <lightning-icon icon-name="utility:warning" size="x-small" alternative-text="Warning"></lightning-icon>
+                            <span class="tcm-downgrade-warning__title">Data Loss Warning — Slack Workspace Downgrade</span>
+                        </div>
+                        <p class="tcm-downgrade-warning__body">Switching to a lower Slack tier will result in permanent data loss:</p>
+                        <ul class="tcm-downgrade-warning__list">
+                            <li>Message history will be limited to the last <strong>10,000 messages</strong></li>
+                            <li>Enterprise Grid workspace structures will be <strong>permanently deleted after 90 days</strong></li>
+                        </ul>
+                        <p class="tcm-downgrade-warning__body">This action cannot be undone.</p>
+                        <lightning-input
+                            type="checkbox"
+                            label="I acknowledge the customer has been informed of the data loss implications"
+                            checked={downgradeAcknowledged}
+                            onchange={handleDowngradeAcknowledge}>
+                        </lightning-input>
+                    </div>
+                </template>
 
                 <!-- Quantity-allocation note -->
                 <p class="tcm-alloc-note">100% of the quantity goes to one environment. Quantity splits are not supported yet.</p>

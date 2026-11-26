@@ -23,8 +23,14 @@ import Reports from 'page/reports';
 import Dashboards from 'page/dashboards';
 import ProductBundles from 'page/productBundles';
 import QuoteConfigurator from 'page/quoteConfigurator';
+import QuoteHeader from 'page/quoteHeader';
 import QuoteProductSelection from 'page/quoteProductSelection';
 import QuoteTenantConfiguration from 'page/quoteTenantConfiguration';
+import QuotePricing from 'page/quotePricing';
+import QuoteBillingInformation from 'page/quoteBillingInformation';
+import QuoteSpecialTerms from 'page/quoteSpecialTerms';
+import QuoteReview from 'page/quoteReview';
+import QuoteRecord from 'page/quoteRecord';
 
 /** Option A: explicit registration – add one import + one entry here when adding a route */
 const ROUTE_COMPONENTS = {
@@ -40,8 +46,14 @@ const ROUTE_COMPONENTS = {
     'page-dashboards': Dashboards,
     'page-product-bundles': ProductBundles,
     'page-quote-configurator': QuoteConfigurator,
+    'page-quote-header': QuoteHeader,
     'page-quote-product-selection': QuoteProductSelection,
     'page-quote-tenant-configuration': QuoteTenantConfiguration,
+    'page-quote-pricing': QuotePricing,
+    'page-quote-billing-information': QuoteBillingInformation,
+    'page-quote-special-terms': QuoteSpecialTerms,
+    'page-quote-review': QuoteReview,
+    'page-quote-record': QuoteRecord,
 };
 
 /** Derived from routes.config: component name → nav page id (includes navHighlight for child routes) */
@@ -300,6 +312,10 @@ export default class App extends LightningElement {
 
     get panelClasses() {
         return `slds-panel slds-size_medium slds-panel_docked slds-panel_docked-right ${this.isPanelOpen ? 'slds-is-open' : ''}`;
+    }
+
+    get currentRouteComponent() {
+        return this.route?.component ?? '';
     }
 
     handleNavigateBack() {

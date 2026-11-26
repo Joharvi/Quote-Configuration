@@ -1,0 +1,129 @@
+/* ============================================================
+   Empty state
+   ============================================================ */
+
+.qpr-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--slds-g-spacing-4, 1rem);
+    padding: var(--slds-g-spacing-6, 2rem);
+    text-align: center;
+}
+
+.qpr-empty__icon {
+    color: var(--slds-g-color-on-surface-3, #5c5c5c);
+}
+
+.qpr-empty__heading {
+    margin: 0;
+    font-size: var(--slds-g-font-scale-4, 1.5rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-1, #1d1d1d);
+}
+
+.qpr-empty__sub {
+    margin: 0;
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-3, #5c5c5c);
+    /* ~400px max width to keep the text comfortable to read */
+    max-width: 400px;
+}
+
+/* ============================================================
+   Step content wrapper — matches qbs-step-content / qsts-step-content pattern
+   ============================================================ */
+
+.qpr-step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem);
+    gap: var(--slds-g-spacing-4, 1rem);
+}
+
+/* ============================================================
+   Inputs Toolbar — horizontal row of stacked label+input fields
+   ============================================================ */
+
+.qpr-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--slds-g-spacing-6, 2rem);
+    padding: var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-2, 0.5rem);
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    flex-wrap: wrap;
+}
+
+.qpr-toolbar__date-field {
+    /* ~180px for date pickers; no SLDS sizing hook maps to this value */
+    flex: 0 0 180px;
+    width: 180px;
+}
+
+.qpr-toolbar__term-field {
+    /* ~90px for the numeric term; no SLDS sizing hook maps to this value */
+    flex: 0 0 90px;
+    width: 90px;
+}
+
+.qpr-toolbar__spacer {
+    flex: 1;
+    min-width: 0;
+}
+
+.qpr-toolbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Quote Lines table panel
+   ============================================================ */
+
+.qpr-table-panel {
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    overflow: hidden;
+}
+
+.qpr-table-wrap {
+    overflow-x: auto;
+}
+
+
+/* ============================================================
+   Grand Total bar — positioned at bottom-right of the table card.
+   Amount uses brand blue to match the CPQ design reference.
+   ============================================================ */
+
+.qpr-total-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    border-top: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+}
+
+.qpr-total-bar__label {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-1, #1d1d1d);
+}
+
+/* Brand blue + larger size match the Figma grand total amount style */
+.qpr-total-bar__value {
+    font-size: var(--slds-g-font-scale-4, 1.5rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+

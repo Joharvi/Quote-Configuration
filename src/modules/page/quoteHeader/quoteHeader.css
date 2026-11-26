@@ -1,0 +1,31 @@
+.qh-step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem);
+    gap: var(--slds-g-spacing-4, 1rem);
+}
+
+.qh-form-panel {
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    border-radius: var(--slds-g-radius-border-3, 0.75rem);
+    padding: var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-5, 1.5rem);
+}
+
+/* Two equal columns with 36px gutter per design spec;
+   no SLDS spacing hook maps to this value */
+.qh-form-grid {
+    gap: 36px;
+}
+
+/* 18px between main fields per design spec;
+   no SLDS spacing hook maps to this value */
+.qh-field-spacing {
+    margin-top: 18px;
+}
+
+/* 15px between Billing Country and checkboxes per design spec;
+   no SLDS spacing hook maps to this value */
+.qh-field-spacing-sm {
+    margin-top: 15px;
+}

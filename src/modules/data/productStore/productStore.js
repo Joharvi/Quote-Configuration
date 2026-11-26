@@ -22,3 +22,10 @@ export function loadAssignments() {
 export function saveAssignments(assignments) {
     try { localStorage.setItem(KEY_ASSIGNMENTS, JSON.stringify(assignments)); } catch {}
 }
+
+export function clearQuoteData() {
+    try {
+        localStorage.removeItem(KEY_PRODUCTS);
+        localStorage.removeItem(KEY_ASSIGNMENTS);
+    } catch {}
+}

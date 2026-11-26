@@ -1,3 +1,9 @@
+/* Scoped to the pricing step — descendant selector in component CSS can't pierce
+   lightning-datatable's shadow root, so this must live at document level */
+page-quote-pricing .slds-table_header-fixed_container {
+    border: 0;
+}
+
 html.builder-active {
     overscroll-behavior-x: none;
     overscroll-behavior-y: none;

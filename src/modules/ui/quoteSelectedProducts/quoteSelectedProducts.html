@@ -1,0 +1,264 @@
+<template>
+    <div class={panelClass}>
+
+        <div class="qsp-header">
+            <div class="qsp-header__left">
+                <span class="qsp-icon-badge">
+                    <lightning-icon icon-name="standard:webcart" size="small" variant="bare-inverse" alternative-text="Selected Products"></lightning-icon>
+                </span>
+                <h2 class="qsp-title">{countLabel}</h2>
+            </div>
+            <template lwc:if={showControls}>
+                <div class="qsp-header__controls">
+                    <lightning-combobox
+                        name="filterByTenant"
+                        label="Filter by Tenant"
+                        value=""
+                        placeholder="Filter by Tenant"
+                        options={tenantFilterOptions}
+                        variant="label-hidden"
+                        class="qsp-filter-pick qsp-filter-pick_sm">
+                    </lightning-combobox>
+                    <lightning-combobox
+                        name="selectCart"
+                        label="Select Cart"
+                        value=""
+                        placeholder="Select Cart"
+                        options={cartOptions}
+                        variant="label-hidden"
+                        class="qsp-filter-pick qsp-filter-pick_sm">
+                    </lightning-combobox>
+                    <lightning-button-icon
+                        icon-name="utility:cart"
+                        variant="border"
+                        alternative-text="Cart actions"
+                        title="Cart actions">
+                    </lightning-button-icon>
+                    <lightning-button-icon
+                        icon-name="utility:delete"
+                        variant="border"
+                        alternative-text="Delete selected products"
+                        title="Delete selected"
+                        onclick={handleDeleteAll}>
+                    </lightning-button-icon>
+                </div>
+            </template>
+        </div>
+
+        <div class="qsp-body">
+
+            <!-- Empty state -->
+            <template lwc:if={showEmpty}>
+                <div class="qsp-empty" role="status" aria-label="No products selected">
+                    <div class="qsp-empty__icon">
+                        <lightning-icon
+                            icon-name={emptyIcon}
+                            size="large"
+                            alternative-text="No products selected">
+                        </lightning-icon>
+                    </div>
+                    <div class="qsp-empty__text">
+                        <p class="qsp-empty__heading">{emptyHeading}</p>
+                        <p class="qsp-empty__message">{emptyMessage}</p>
+                    </div>
+                    <template lwc:if={showEmptyBack}>
+                        <lightning-button
+                            label="Go to Product Selection"
+                            variant="brand"
+                            icon-name="utility:chevronleft"
+                            icon-position="left"
+                            onclick={handleEmptyBack}>
+                        </lightning-button>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Active: selected products table -->
+            <template lwc:else>
+                <div class="qsp-table-wrap">
+                    <table
+                        class="slds-table slds-table_fixed-layout qsp-table"
+                        role="grid"
+                        aria-label="Selected Products"
+                        aria-live="polite">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="slds-text-title_caps qsp-col-name" scope="col">
+                                    <div class="slds-truncate" title="Product Name">Product Name</div>
+                                </th>
+                                <th class="slds-text-title_caps qsp-col-qty" scope="col">
+                                    <div class="slds-truncate" title="Quantity">Quantity</div>
+                                </th>
+                                <template lwc:if={showTenantColumn}>
+                                    <th class="slds-text-title_caps qsp-col-tenant" scope="col">
+                                        <div class="slds-truncate" title="Tenant">Tenant</div>
+                                    </th>
+                                </template>
+                                <template lwc:if={showActionsColumn}>
+                                    <th class="qsp-col-actions" scope="col">
+                                        <span class="slds-assistive-text">Actions</span>
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={treeProducts} for:item="product">
+                                <tr key={product.id} class={product.rowClass} role="row">
+
+                                    <!-- Product name cell -->
+                                    <td role="gridcell">
+                                        <!-- Parent row -->
+                                        <template lwc:if={product.isChild}>
+                                            <div class="slds-media slds-media_center qsp-product-cell qsp-product-cell_child">
+                                                <div class="slds-media__figure">
+                                                    <lightning-icon
+                                                        icon-name="utility:level_down"
+                                                        size="x-small"
+                                                        alternative-text="Extra tenant"
+                                                        class="qsp-child-icon">
+                                                    </lightning-icon>
+                                                </div>
+                                                <div class="slds-media__body">
+                                                    <span class="qsp-product-name qsp-product-name_child">{product.name}</span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template lwc:else>
+                                            <div class="slds-media slds-media_center qsp-product-cell">
+                                                <template lwc:if={product.showWarning}>
+                                                    <div class="slds-media__figure">
+                                                        <lightning-icon
+                                                            icon-name="utility:warning"
+                                                            size="x-small"
+                                                            class="qsp-warning-icon"
+                                                            alternative-text="Tenant configuration required">
+                                                        </lightning-icon>
+                                                    </div>
+                                                </template>
+                                                <div class="slds-media__body">
+                                                    <a href="javascript:void(0)" class="qsp-product-link qsp-product-link_wrap">{product.name}</a>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </td>
+
+                                    <!-- Quantity cell — hidden for child (extra tenant) rows -->
+                                    <td role="gridcell" class="qsp-col-qty">
+                                        <template lwc:if={product.isChild}>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-input
+                                                type="number"
+                                                label="Quantity"
+                                                variant="label-hidden"
+                                                value={product.quantity}
+                                                min="1"
+                                                step="1"
+                                                data-id={product.id}
+                                                onchange={handleQuantityChange}
+                                                class="qsp-qty-input">
+                                            </lightning-input>
+                                        </template>
+                                    </td>
+
+                                    <!-- Tenant cell -->
+                                    <template lwc:if={showTenantColumn}>
+                                        <td role="gridcell" class="qsp-col-tenant">
+                                            <lightning-combobox
+                                                name="tenant"
+                                                label="Tenant"
+                                                variant="label-hidden"
+                                                placeholder="— Select tenant —"
+                                                options={tenantOptions}
+                                                value={product.tenantOrgId}
+                                                data-id={product.id}
+                                                onchange={handleTenantChange}
+                                                class="qsp-tenant-select">
+                                            </lightning-combobox>
+                                        </td>
+                                    </template>
+
+                                    <!-- Actions cell -->
+                                    <template lwc:if={showActionsColumn}>
+                                        <td role="gridcell" class="qsp-col-actions">
+
+                                            <!-- Inline variant (Flows A / B / C) -->
+                                            <template lwc:if={useMenuActions}>
+                                                <!-- Menu variant (Flow D) — single trigger, labeled items -->
+                                                <lightning-button-menu
+                                                    alternative-text="Product actions"
+                                                    variant="border"
+                                                    icon-name="utility:overflow"
+                                                    menu-alignment="right"
+                                                    data-id={product.id}
+                                                    onselect={handleMenuSelect}>
+                                                    <template lwc:if={showTenantColumn}>
+                                                        <lightning-menu-item
+                                                            value="edit"
+                                                            label="Configure Tenant"
+                                                            prefix-icon-name="utility:edit">
+                                                        </lightning-menu-item>
+                                                        <template lwc:if={product.showAddNew}>
+                                                            <lightning-menu-item
+                                                                value="add"
+                                                                label="Add Extra Tenant"
+                                                                prefix-icon-name="utility:new">
+                                                            </lightning-menu-item>
+                                                        </template>
+                                                    </template>
+                                                    <lightning-menu-item
+                                                        value="delete"
+                                                        label="Remove Product"
+                                                        prefix-icon-name="utility:delete">
+                                                    </lightning-menu-item>
+                                                </lightning-button-menu>
+                                            </template>
+                                            <template lwc:else>
+                                                <div class="qsp-row-actions">
+                                                    <template lwc:if={showTenantColumn}>
+                                                        <!-- "+ Add extra tenant" only on parent rows -->
+                                                        <template lwc:if={product.showAddNew}>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:new"
+                                                                variant="border"
+                                                                alternative-text="Add extra tenant"
+                                                                title="Add extra tenant"
+                                                                data-id={product.id}
+                                                                onclick={handleAddNewTenant}>
+                                                            </lightning-button-icon>
+                                                        </template>
+                                                        <!-- Edit tenant — on all rows -->
+                                                        <lightning-button-icon
+                                                            icon-name="utility:edit"
+                                                            variant="border"
+                                                            alternative-text="Configure tenant"
+                                                            title="Configure tenant"
+                                                            data-id={product.id}
+                                                            onclick={handleEditTenant}>
+                                                        </lightning-button-icon>
+                                                    </template>
+                                                    <!-- Delete — on all rows; parent delete also removes its children -->
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        variant="border"
+                                                        alternative-text="Remove"
+                                                        title="Remove"
+                                                        data-id={product.id}
+                                                        onclick={handleDeleteProduct}>
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </template>
+
+                                        </td>
+                                    </template>
+
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+        </div>
+    </div>
+</template>

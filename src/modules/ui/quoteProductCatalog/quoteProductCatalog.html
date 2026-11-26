@@ -1,0 +1,128 @@
+<template>
+    <div class={panelClass}>
+
+        <div class="qpc-header">
+            <span class="qpc-icon-badge">
+                <lightning-icon icon-name="standard:catalog" size="small" variant="bare-inverse" alternative-text="Product Catalog"></lightning-icon>
+            </span>
+            <h2 class="qpc-title">Product Catalog</h2>
+        </div>
+
+        <div class="qpc-filters">
+            <lightning-combobox
+                name="category"
+                label="Category"
+                value={categoryValue}
+                options={categoryOptions}
+                variant="label-hidden"
+                class="qpc-filter-pick"
+                onchange={handleCategoryChange}>
+            </lightning-combobox>
+            <lightning-input
+                type="search"
+                label="Search Products"
+                variant="label-hidden"
+                placeholder="Search Products or Bundles"
+                value={searchValue}
+                class="qpc-filter-search"
+                onchange={handleSearchChange}>
+            </lightning-input>
+        </div>
+
+        <div class="qpc-catalog-wrap">
+            <table
+                class="slds-table slds-table_fixed-layout qpc-table"
+                role="grid"
+                aria-label="Product Catalog">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Product Name">Product Name</div>
+                        </th>
+                        <th class="slds-text-title_caps qpc-col-price" scope="col">
+                            <div class="slds-truncate" title="List Price">List Price</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={enrichedItems} for:item="product">
+                        <tr
+                            key={product.id}
+                            class={product.rowClass}
+                            role="row"
+                            tabindex="0"
+                            data-id={product.id}
+                            aria-selected={product.ariaSelected}
+                            onclick={handleProductSelect}
+                            onkeydown={handleCatalogKeydown}
+                            aria-label={product.selectLabel}>
+                            <td role="gridcell">
+                                <div class="slds-truncate" title={product.name}>
+                                    <a
+                                        href="javascript:void(0)"
+                                        class="qpc-product-link"
+                                        tabindex="-1"
+                                        data-id={product.id}
+                                        onmouseenter={handleNameEnter}
+                                        onmouseleave={handleNameLeave}
+                                    >{product.name}</a>
+                                </div>
+                            </td>
+                            <td role="gridcell" class="qpc-col-price">
+                                <div class="slds-truncate" title={product.price}>{product.price}</div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="qpc-footer">
+            <span class="qpc-count">{catalogCount}</span>
+            <div class="qpc-pagination" role="navigation" aria-label="Catalog pagination">
+                <button class="qpc-pagination__btn" type="button" aria-label="First page" disabled={isFirstPage} onclick={handleFirstPage}>First</button>
+                <button class="qpc-pagination__btn" type="button" aria-label="Previous page" disabled={isFirstPage} onclick={handlePrevPage}>Prev</button>
+                <span class="qpc-pagination__page" aria-current="page">{pageLabel}</span>
+                <span class="qpc-pagination__sep">{totalPagesLabel}</span>
+                <button class="qpc-pagination__btn" type="button" aria-label="Next page" disabled={isLastPage} onclick={handleNextPage}>Next</button>
+                <button class="qpc-pagination__btn" type="button" aria-label="Last page" disabled={isLastPage} onclick={handleLastPage}>Last</button>
+            </div>
+            <div class="qpc-page-size">
+                <span class="qpc-page-size-label">Rows</span>
+                <lightning-combobox
+                    name="pageSize"
+                    label="Page size"
+                    value={pageSizeValue}
+                    options={pageSizeOptions}
+                    variant="label-hidden"
+                    class="qpc-page-size-pick"
+                    onchange={handlePageSizeChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+    </div>
+
+    <template if:true={showPopover}>
+        <div
+            class="slds-popover slds-popover_small slds-nubbin_top-left qpc-sku-popover"
+            role="dialog"
+            aria-label="Technical SKUs"
+            onmouseenter={handlePopoverEnter}
+            onmouseleave={handlePopoverLeave}
+        >
+            <div class="slds-popover__body">
+                <template if:true={activeHasSkus}>
+                    <ul class="qpc-sku-list">
+                        <template for:each={activeSkus} for:item="sku">
+                            <li key={sku} class="qpc-sku-item">{sku}</li>
+                        </template>
+                    </ul>
+                </template>
+                <template if:false={activeHasSkus}>
+                    <p class="slds-text-body_small slds-text-color_weak qpc-sku-empty">This product has no technical SKUs related.</p>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

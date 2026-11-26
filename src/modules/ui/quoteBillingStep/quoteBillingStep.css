@@ -1,0 +1,7 @@
+.qbs-step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-3, 0.75rem);
+    gap: var(--slds-g-spacing-4, 1rem);
+}

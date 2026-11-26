@@ -1,0 +1,110 @@
+<template>
+    <ui-quote-step-shell
+        cancel-label="Cancel"
+        current-step="quote-header"
+        is-version-b={isVersionB}
+        oncancel={handleCancel}
+        onsaveexit={handleSaveExit}
+        onnext={handleNext}>
+
+        <div class="qh-step-content">
+            <div class="qh-form-panel">
+                <div class="slds-grid qh-form-grid">
+
+                    <!-- Left Column -->
+                    <div class="slds-col">
+                        <lightning-input
+                            type="date"
+                            label="Service Start Date"
+                            value="2025-10-02"
+                            required
+                            variant="label-stacked">
+                        </lightning-input>
+                        <div class="qh-field-spacing">
+                            <lightning-input
+                                type="number"
+                                label="Term"
+                                value="12"
+                                required
+                                variant="label-stacked">
+                            </lightning-input>
+                        </div>
+                        <div class="qh-field-spacing">
+                            <lightning-input
+                                type="date"
+                                label="Valid Until Date"
+                                value="2025-10-02"
+                                required
+                                variant="label-stacked">
+                            </lightning-input>
+                        </div>
+                        <div class="qh-field-spacing">
+                            <lightning-combobox
+                                label="Reseller Partner"
+                                value=""
+                                placeholder="Please enter Reseller Partner"
+                                options={emptyOptions}
+                                required
+                                variant="label-stacked">
+                            </lightning-combobox>
+                        </div>
+                        <div class="qh-field-spacing">
+                            <lightning-combobox
+                                label="Reseller Role"
+                                value=""
+                                placeholder="Select an Option"
+                                options={resellerRoleOptions}
+                                required
+                                variant="label-stacked">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="slds-col">
+                        <lightning-combobox
+                            label="Billing Currency"
+                            value="USD"
+                            options={currencyOptions}
+                            required
+                            variant="label-stacked">
+                        </lightning-combobox>
+                        <div class="qh-field-spacing">
+                            <lightning-combobox
+                                label="Price List"
+                                value="CPQ - Direct - Commercial - Ohana - WW - USD"
+                                options={priceListOptions}
+                                required
+                                variant="label-stacked">
+                            </lightning-combobox>
+                        </div>
+                        <div class="qh-field-spacing">
+                            <lightning-combobox
+                                label="Billing Country"
+                                value="US - United States"
+                                options={countryOptions}
+                                required
+                                variant="label-stacked">
+                            </lightning-combobox>
+                        </div>
+                        <div class="qh-field-spacing-sm">
+                            <lightning-input
+                                type="checkbox"
+                                label="Eligible for Auto Roll"
+                                checked>
+                            </lightning-input>
+                        </div>
+                        <div class="qh-field-spacing-sm">
+                            <lightning-input
+                                type="checkbox"
+                                label="Bypass Special Term Defaults">
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </ui-quote-step-shell>
+</template>

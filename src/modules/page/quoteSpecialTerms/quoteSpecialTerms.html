@@ -1,0 +1,167 @@
+<template>
+    <ui-quote-special-terms-step
+        is-version-b={isVersionB}
+        onsaveexit={handleSaveExit}
+        oncancel={handleCancel}
+        onback={handleBack}
+        onnext={handleNext}>
+
+        <div slot="content" class="terms-panel">
+
+            <!-- 1. Product Terms — collapsed -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="productTerms"
+                    aria-expanded={isProductTermsExpanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={productTermsChevron}
+                        size="x-small"
+                        alternative-text="Toggle Product Terms">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">Product Terms</span>
+                </button>
+            </div>
+
+            <!-- 2. Quote Terms — expanded -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="quoteTerms"
+                    aria-expanded={isQuoteTermsExpanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={quoteTermsChevron}
+                        size="x-small"
+                        alternative-text="Toggle Quote Terms">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">Quote Terms</span>
+                </button>
+
+                <template lwc:if={isQuoteTermsExpanded}>
+                    <div class="terms-section-body">
+
+                        <!-- Search region -->
+                        <div class="terms-search-region">
+                            <lightning-input
+                                class="terms-search-input"
+                                type="search"
+                                label="Search"
+                                variant="label-hidden"
+                                placeholder="Search quote special terms...">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Auto Renew Yes/No — nested sub-section, expanded -->
+                        <div class="terms-section terms-section_nested">
+                            <button
+                                class="terms-section-header"
+                                data-section="autoRenewYesNo"
+                                aria-expanded={isAutoRenewExpanded}
+                                onclick={handleToggle}>
+                                <lightning-icon
+                                    icon-name={autoRenewChevron}
+                                    size="x-small"
+                                    alternative-text="Toggle Auto Renew Yes/No">
+                                </lightning-icon>
+                                <span class="terms-section-header__label">Auto Renew Yes/No</span>
+                            </button>
+
+                            <template lwc:if={isAutoRenewExpanded}>
+                                <!-- Terms detail table -->
+                                <div class="terms-details">
+                                    <!-- Header row -->
+                                    <div class="terms-details__row terms-details__heading">
+                                        <div class="terms-details__cell terms-details__cell_action">Action</div>
+                                        <div class="terms-details__cell terms-details__cell_text">Quote Term Text</div>
+                                    </div>
+                                    <!-- Body row -->
+                                    <div class="terms-details__row">
+                                        <div class="terms-details__cell terms-details__cell_action terms-details__cell_action-body">
+                                            <lightning-button
+                                                label="Complete"
+                                                variant="brand">
+                                            </lightning-button>
+                                        </div>
+                                        <div class="terms-details__cell terms-details__cell_text terms-details__cell_text-body">
+                                            <p class="terms-details__term-title">Auto Renew Yes</p>
+                                            <p class="terms-details__clause">All subscriptions purchased pursuant to this Order Form shall automatically renew for additional one year periods, unless either party gives the other written notice (email acceptable) at least 30 days before the end of the relevant subscription term. Renewal of promotional or one-time priced subscriptions will be at Salesforce&apos;s applicable list price in effect at the time of the applicable renewal. Notwithstanding anything to the contrary, any renewal in which subscription volume or subscription term length for any Service has decreased from the prior term will result in re-pricing at renewal without regard to the prior term&apos;s per-unit pricing.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+            <!-- 3. Billing — collapsed -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="billing"
+                    aria-expanded={isBillingExpanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={billingChevron}
+                        size="x-small"
+                        alternative-text="Toggle Billing">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">Billing</span>
+                </button>
+            </div>
+
+            <!-- 4. Billing Frequency — collapsed -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="billingFrequency"
+                    aria-expanded={isBillingFrequencyExpanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={billingFrequencyChevron}
+                        size="x-small"
+                        alternative-text="Toggle Billing Frequency">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">Billing Frequency</span>
+                </button>
+            </div>
+
+            <!-- 5. Category 1 — collapsed -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="category1"
+                    aria-expanded={isCategory1Expanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={category1Chevron}
+                        size="x-small"
+                        alternative-text="Toggle Category 1">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">Category 1</span>
+                </button>
+            </div>
+
+            <!-- 6. CSG Services — collapsed -->
+            <div class="terms-section">
+                <button
+                    class="terms-section-header"
+                    data-section="csgServices"
+                    aria-expanded={isCsgServicesExpanded}
+                    onclick={handleToggle}>
+                    <lightning-icon
+                        icon-name={csgServicesChevron}
+                        size="x-small"
+                        alternative-text="Toggle CSG Services">
+                    </lightning-icon>
+                    <span class="terms-section-header__label">CSG Services</span>
+                </button>
+            </div>
+
+        </div>
+
+    </ui-quote-special-terms-step>
+</template>

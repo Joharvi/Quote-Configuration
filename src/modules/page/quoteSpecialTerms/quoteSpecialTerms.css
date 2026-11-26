@@ -1,0 +1,151 @@
+/* ── Local reference values ── */
+:host {
+    --terms-action-col-width: 124px;
+    --terms-header-line-height: 18px;
+    --terms-btn-line-height: 19px;
+}
+
+/* ── Panel ── */
+.terms-panel {
+    width: 100%;
+    padding: var(--slds-g-spacing-3, 12px);
+    background: var(--slds-g-color-surface-1, #ffffff);
+    border-radius: var(--slds-g-radius-border-3, 12px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    font-family: var(--slds-g-font-family-base, "SF Pro", "Segoe UI", sans-serif);
+    font-size: var(--slds-g-font-size-base, 13px);
+    line-height: var(--terms-header-line-height);
+}
+
+/* ── Section ── */
+.terms-section {
+    padding-bottom: var(--slds-g-spacing-3, 12px);
+}
+
+/* Nested sub-section: no extra bottom padding — parent body already provides spacing */
+.terms-section_nested {
+    padding-bottom: 0;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 12px);
+}
+
+/* ── Section header button ── */
+.terms-section-header {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 8px);
+    width: 100%;
+    min-height: var(--slds-g-sizing-9, 32px);
+    padding-inline: var(--slds-g-spacing-2, 8px);
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 8px);
+    cursor: pointer;
+    text-align: left;
+}
+
+.terms-section-header:hover {
+    filter: brightness(0.97);
+}
+
+.terms-section-header:focus-visible {
+    outline: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-accent-container-1, #066afe);
+    outline-offset: 1px;
+}
+
+.terms-section-header__label {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-4, 400);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    line-height: var(--terms-header-line-height);
+}
+
+/* ── Section body ── */
+.terms-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 12px);
+    padding: 24px var(--slds-g-spacing-2, 8px) 0px;
+}
+
+/* ── Search region ── */
+.terms-search-region {
+    padding: var(--slds-g-spacing-3, 12px) var(--slds-g-spacing-2, 8px);
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 8px);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+}
+
+/* ── Terms detail table ── */
+.terms-details {
+    overflow: hidden;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    /* 1px border: no SLDS hook for border-width; intentional local value */
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 8px);
+}
+
+.terms-details__row {
+    display: grid;
+    grid-template-columns: var(--terms-action-col-width) minmax(0, 1fr);
+}
+
+.terms-details__heading {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+    min-height: var(--slds-g-sizing-9, 32px);
+}
+
+/* ── Table cells ── */
+.terms-details__cell {
+    padding: var(--slds-g-spacing-2, 8px);
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+.terms-details__heading .terms-details__cell {
+    display: flex;
+    align-items: center;
+    font-weight: var(--slds-g-font-weight-6, 600);
+}
+
+/* Action column: left padding 12px per spec; vertical divider on right */
+.terms-details__cell_action {
+    padding-left: var(--slds-g-spacing-3, 12px);
+    /* 1px divider: no SLDS hook for border-width; intentional local value */
+    border-right: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+}
+
+/* Action body cell: align button to upper left */
+.terms-details__cell_action-body {
+    display: flex;
+    align-items: flex-start;
+    padding-top: var(--slds-g-spacing-2, 8px);
+}
+
+/* Text body cell */
+.terms-details__cell_text-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 12px);
+}
+
+/* ── Term title ── */
+.terms-details__term-title {
+    margin: 0;
+    font-weight: var(--slds-g-font-weight-6, 600);
+    font-size: var(--slds-g-font-size-base, 13px);
+    line-height: var(--terms-header-line-height);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+/* ── Clause text ── */
+.terms-details__clause {
+    margin: 0;
+    font-weight: var(--slds-g-font-weight-4, 400);
+    font-size: var(--slds-g-font-size-base, 13px);
+    line-height: var(--terms-header-line-height);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}

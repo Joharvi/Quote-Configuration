@@ -1,0 +1,135 @@
+/* ── Local reference values ── */
+:host {
+    --bi-card-gap: 20px;
+    --bi-title-line-height: 28px;
+    --bi-field-line-height: 18px;
+    /* 12px labels: no SLDS font-scale step maps to 12px; intentional local value */
+    --bi-label-font-size: 12px;
+}
+
+/* ── Workspace grid ── */
+.bi-workspace {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bi-card-gap);
+    font-family: var(--slds-g-font-family-base, "SF Pro", "Segoe UI", sans-serif);
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+/* ── Card shell ── */
+.bi-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--slds-g-color-surface-container-1, #ffffff);
+    border-radius: var(--slds-g-radius-border-4, 20px);
+}
+
+.bi-card__header {
+    flex-shrink: 0;
+    padding: var(--slds-g-spacing-3, 12px) var(--slds-g-spacing-4, 16px);
+    border-bottom: 1px solid var(--slds-g-color-surface-2, #f3f3f3);
+}
+
+.bi-card__title {
+    margin: 0;
+    color: var(--slds-g-color-on-surface-3, #001e5b);
+    font-size: var(--slds-g-font-scale-3, 20px);
+    font-weight: var(--slds-g-font-weight-4, 400);
+    line-height: var(--bi-title-line-height);
+}
+
+.bi-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-5, 24px);
+    padding: var(--slds-g-spacing-4, 16px);
+}
+
+/* Open space — pushes adjacent content (e.g. buttons) to the bottom */
+.bi-card__spacer {
+    flex: 1;
+}
+
+/* ── Two-column field grid ── */
+.bi-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--slds-g-spacing-5, 24px);
+    align-items: start;
+}
+
+/* ── Custom field wrapper (read-only fields, lookup patterns) ── */
+.bi-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-1, 4px);
+}
+
+.bi-field__label {
+    display: block;
+    font-size: var(--bi-label-font-size);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    line-height: var(--bi-field-line-height);
+}
+
+.bi-field__label-row {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-1, 4px);
+}
+
+/* Read-only value with subtle bottom rule */
+.bi-field__readonly {
+    display: flex;
+    align-items: flex-end;
+    min-height: var(--slds-g-sizing-9, 32px);
+    padding-bottom: var(--slds-g-spacing-1, 4px);
+    border-bottom: 1px solid var(--slds-g-color-border-1, #c9c9c9);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    font-size: var(--slds-g-font-size-base, 13px);
+    line-height: var(--bi-field-line-height);
+}
+
+/* ── Lookup control ── */
+.bi-lookup {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 8px);
+}
+
+.bi-lookup__input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Circular search button */
+.bi-lookup__circle-btn {
+    flex-shrink: 0;
+    width: var(--slds-g-sizing-9, 32px);
+    height: var(--slds-g-sizing-9, 32px);
+    border-radius: var(--slds-g-radius-border-circle, 9999px);
+    overflow: hidden;
+}
+
+/* ── Links ── */
+.bi-link {
+    color: var(--slds-g-color-accent-2, #0250d9);
+    font-size: var(--slds-g-font-size-base, 13px);
+    line-height: var(--bi-field-line-height);
+    text-decoration: none;
+}
+
+.bi-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Button row ── */
+.bi-btn-row {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 8px);
+}

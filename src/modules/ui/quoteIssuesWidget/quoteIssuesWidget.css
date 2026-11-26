@@ -13,6 +13,7 @@
 .qiw {
     border-radius: var(--slds-g-radius-border-3, 0.75rem);
     flex-shrink: 0;
+    margin:var(--slds-g-spacing-3, 12px);
 }
 
 /* Empty / Valid: white surface, neutral border */
@@ -57,9 +58,9 @@
     line-height: var(--slds-g-font-line-height-2, 1.375);
 }
 
-/* Valid state icon */
-.qiw_state_valid .qiw__flat-icon {
-    color: var(--slds-g-color-on-success-1, #2e7d32);
+/* Valid state icon — pierce into lightning-icon's SVG via synthetic shadow */
+.qiw_state_valid .qiw__flat-icon .slds-icon {
+    fill: var(--slds-g-color-on-success-1, #2e7d32);
 }
 
 /* ============================================================

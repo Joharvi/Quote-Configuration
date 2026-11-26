@@ -1,90 +1,109 @@
 /* ============================================================
-   Host — pointer-events: none so the host box doesn't block
-   clicks; each fixed child opts back in individually.
+   Host — fixed full-width bar at the top of the viewport
    ============================================================ */
 
 :host {
     display: block;
-    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9000;
 }
 
 /* ============================================================
-   Trigger pill (collapsed state) — fixed on the left edge,
-   vertically centred. Rounded on the right, flush on the left.
+   Top bar — always visible trigger
    ============================================================ */
 
-.fn__trigger {
-    position: fixed;
-    left: 0;
-    bottom: 80px;
-    z-index: 8001;
-
+.fn__bar {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--slds-g-spacing-1, 0.25rem);
-    padding: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-3, 0.75rem);
-    max-width: 136px;
+    align-items: center;
+    gap: var(--slds-g-spacing-4, 1rem);
+    padding: 0 var(--slds-g-spacing-5, 1.25rem);
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
 
-    background-color: var(--slds-g-color-surface-1, #ffffff);
-    color: var(--slds-g-color-on-surface-1, #1d1d1d);
-    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
-    border-left: none;
-    border-radius: 0 var(--slds-g-radius-border-3, 0.75rem) var(--slds-g-radius-border-3, 0.75rem) 0;
+    background-color: var(--slds-g-color-brand-base-10, #032d60);
+    color: #ffffff;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     cursor: pointer;
-    pointer-events: all;
     text-align: left;
 
-    box-shadow: var(--slds-g-shadow-3, 0 4px 8px rgba(0, 0, 0, 0.1));
-    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-.fn__trigger_hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-100%);
+.fn__bar:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: -2px;
 }
 
-.fn__trigger:hover:not(.fn__trigger_hidden) {
-    background-color: var(--slds-g-color-brand-base-95, #eaf4ff);
-}
-
-.fn__trigger:focus-visible {
-    outline: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-brand-base-50, #0176d3);
-    outline-offset: var(--slds-g-sizing-border-2, 2px);
-}
-
-/* Icon + label on the same row */
-.fn__trigger-label-row {
+/* Brand area */
+.fn__bar-brand {
     display: flex;
     align-items: center;
     gap: var(--slds-g-spacing-2, 0.5rem);
+    flex-shrink: 0;
 }
 
-.fn__trigger-label {
+/* Icon badge — rounded container to contrast the dark bar */
+.fn__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--slds-g-sizing-8, 28px);
+    height: var(--slds-g-sizing-8, 28px);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+    background-color: rgba(255, 255, 255, 0.2);
+    border: var(--slds-g-sizing-border-1, 1px) solid rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+    /* Force icon SVG to white */
+    color: #ffffff;
+    --slds-c-icon-color-foreground: #ffffff;
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.fn__bar-brand-label {
+    font-size: 11px;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    /* Explicit color instead of parent opacity — effective contrast ~8:1 against #032d60 */
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Active flow display */
+.fn__bar-active-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.fn__bar-flow-name {
     font-size: var(--slds-g-font-size-base, 13px);
     font-weight: var(--slds-g-font-weight-7, 700);
     white-space: nowrap;
-    color: inherit;
 }
 
-/* Subtitle hidden by default, fades in on hover */
-.fn__trigger-subtitle {
+.fn__bar-flow-description {
     font-size: 11px;
-    color: var(--slds-g-color-on-surface-3, #5c5c5c);
+    /* Explicit color avoids opacity stacking; effective ~10:1 contrast against #032d60 */
+    color: rgba(255, 255, 255, 0.85);
     white-space: nowrap;
-    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    opacity: 0;
-    max-height: 0;
-    transition: opacity 0.2s ease, max-height 0.2s ease;
 }
 
-.fn__trigger:hover .fn__trigger-subtitle,
-.fn__trigger:focus-visible .fn__trigger-subtitle {
-    opacity: 1;
-    max-height: var(--slds-g-sizing-7, 1.5rem);
+/* Chevron — full white for AA compliance */
+.fn__bar-chevron {
+    flex-shrink: 0;
+    color: #ffffff;
+    --slds-c-icon-color-foreground: #ffffff;
+    --slds-c-icon-color-foreground-default: #ffffff;
 }
 
 /* ============================================================
@@ -106,8 +125,8 @@
 .fn__panel {
     position: fixed;
     left: 0;
-    top: 0;
-    height: 100%;
+    top: var(--fn-bar-height, 48px);
+    height: calc(100% - var(--fn-bar-height, 48px));
     width: 300px;
     z-index: 8000;
 
@@ -208,7 +227,7 @@
 }
 
 .fn__flow-subtitle {
-    font-size: 13px;
+    font-size: var(--slds-g-font-size-base, 13px);
     color: var(--slds-g-color-on-surface-3, #5c5c5c);
     line-height: var(--slds-g-font-line-height-2, 1.375);
 }

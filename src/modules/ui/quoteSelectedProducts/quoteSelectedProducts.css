@@ -1,0 +1,216 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.qsp-panel {
+    flex: 1;
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-3, 0.75rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* ~517px empty-state height per spec; no SLDS sizing hook maps to this value */
+    min-height: 517px;
+}
+
+/* Shorter panel when products are selected (warning widget adds vertical space) */
+.qsp-panel_compact {
+    /* ~463px active-state height per spec; no SLDS sizing hook maps to this value */
+    min-height: 463px;
+}
+
+.qsp-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    /* 32px circle gives 4px breathing room around the 24px icon */
+    width: var(--slds-g-spacing-6, 2rem);
+    height: var(--slds-g-spacing-6, 2rem);
+    border-radius: var(--slds-g-radius-border-circle, 9999px);
+    /* custom brand green — no SLDS token maps to #396547 */
+    background-color: #396547;
+    overflow: hidden;
+}
+
+/* ---- Header ---- */
+
+.qsp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    padding: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-4, 1rem);
+    border-bottom: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.qsp-header__left {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.qsp-header__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    flex-wrap: wrap;
+}
+
+.qsp-title {
+    font-size: var(--slds-g-font-scale-2, 1rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    margin: 0;
+}
+
+.qsp-filter-pick {
+    min-width: var(--slds-g-sizing-13, 10rem);
+}
+
+.qsp-filter-pick_sm {
+    /* ~140px for smaller header pickers; no SLDS sizing hook maps to this value */
+    min-width: 140px;
+}
+
+/* ---- Body ---- */
+
+.qsp-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---- Empty state ---- */
+
+.qsp-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--slds-g-spacing-4, 1rem);
+    padding: var(--slds-g-spacing-6, 2rem);
+}
+
+.qsp-empty__text {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.qsp-empty__heading {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    margin: 0;
+}
+
+.qsp-empty__message {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    margin: 0;
+}
+
+/* ---- Table ---- */
+
+.qsp-table-wrap {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.qsp-table {
+    font-size: var(--slds-g-font-size-base, 13px);
+    /* full table width; no SLDS sizing hook equivalent for 100% */
+    width: 100%;
+}
+
+.qsp-product-cell {
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.qsp-warning-icon {
+    color: var(--slds-g-color-warning-1, #8c4b02);
+}
+
+.qsp-product-link {
+    color: var(--slds-g-color-brand-base-60, #0176d3);
+    text-decoration: none;
+}
+
+.qsp-product-link:hover {
+    text-decoration: underline;
+}
+
+.qsp-product-link_wrap {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.qsp-col-name {
+    /* 196px; anchors the name column so the table reaches its minimum total width */
+    width: 196px;
+}
+
+.qsp-col-qty {
+    /* 56px for compact quantity spinner; no SLDS sizing hook maps to this value */
+    width: 56px;
+}
+
+.qsp-col-tenant {
+    /* 196px matches the name column; keeps tenant combobox from crowding actions */
+    width: 196px;
+}
+
+.qsp-col-actions {
+    /* 3 buttons × ~32px + 2 gaps × 8px = 112px; no SLDS sizing hook equivalent */
+    width: 116px;
+}
+
+.qsp-qty-input {
+    display: block;
+}
+
+.qsp-tenant-select {
+    display: block;
+}
+
+.qsp-row-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    --slds-c-button-radius-border: var(--slds-g-radius-border-circle, 9999px);
+}
+
+/* ---- Tree: extra-tenant (child) rows ---- */
+
+.qsp-row_child td {
+    background-color: var(--slds-g-color-surface-container-1, #f9f9f9);
+}
+
+.qsp-product-cell_child {
+    padding-left: var(--slds-g-spacing-5, 1.5rem);
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.qsp-child-icon {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.qsp-product-name {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+.qsp-product-name_child {
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    font-style: italic;
+}

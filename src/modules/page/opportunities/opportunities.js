@@ -23,6 +23,6 @@ export default class Opportunities extends LightningElement {
     handleCreateQuote(event) {
         event.preventDefault();
         openQuoteSession();
-        navigate('/quote');
+        navigate('/quote/quote-header');
     }
 }

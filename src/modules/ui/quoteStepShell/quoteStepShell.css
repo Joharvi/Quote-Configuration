@@ -1,0 +1,59 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.qsh-page {
+    height: 100%;
+    background-color: var(--slds-g-color-surface-container-2, #f3f3f3);
+    display: flex;
+    flex-direction: column;
+}
+
+.qsh-header {
+    display: block;
+}
+
+/* ============================================================
+   Body — flex column; bottom clearance for the fixed action bar
+   ============================================================ */
+
+.qsh-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    padding-bottom: var(--slds-g-spacing-10, 4rem);
+}
+
+/* ============================================================
+   Progress Path
+   ============================================================ */
+
+.qsh-path {
+    flex-shrink: 0;
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-3, 0.75rem);
+}
+
+.qsh-path__scroller-container {
+    padding: 0;
+}
+
+.qsh-path__scroller,
+.qsh-path__scroller-inner {
+    overflow: hidden;
+}
+
+.qsh-path__nav {
+    display: flex;
+    width: 100%;
+}
+
+.qsh-path__item {
+    flex: 1;
+}
+
+.qsh-path__item_final .qsh-path__link_final {
+    border-radius: 0;
+}

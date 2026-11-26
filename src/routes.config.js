@@ -90,6 +90,12 @@ export const routes = [
     navLabel: 'Quote',
   },
   {
+    path: '/quote/quote-header',
+    component: 'page-quote-header',
+    title: 'Quote Configurator — Quote Header',
+    navHighlight: 'quoteConfigurator',
+  },
+  {
     path: '/quote/product-selection',
     component: 'page-quote-product-selection',
     title: 'Quote Configurator — Product Selection',
@@ -100,6 +106,37 @@ export const routes = [
     component: 'page-quote-tenant-configuration',
     title: 'Quote Configurator — Tenant Configuration',
     navHighlight: 'quoteConfigurator',
+  },
+  {
+    path: '/quote/pricing',
+    component: 'page-quote-pricing',
+    title: 'Quote Configurator — Pricing',
+    navHighlight: 'quoteConfigurator',
+  },
+  {
+    path: '/quote/billing-information',
+    component: 'page-quote-billing-information',
+    title: 'Quote Configurator — Billing Information',
+    navHighlight: 'quoteConfigurator',
+  },
+  {
+    path: '/quote/special-terms',
+    component: 'page-quote-special-terms',
+    title: 'Quote Configurator — Special Terms',
+    navHighlight: 'quoteConfigurator',
+  },
+  {
+    path: '/quote/review',
+    component: 'page-quote-review',
+    title: 'Quote Configurator — Quote Review',
+    navHighlight: 'quoteConfigurator',
+  },
+  {
+    path: '/quote/record',
+    component: 'page-quote-record',
+    title: 'Quote Record',
+    navPage: 'quoteRecord',
+    navLabel: 'Quotes',
   },
   {
     path: '/',

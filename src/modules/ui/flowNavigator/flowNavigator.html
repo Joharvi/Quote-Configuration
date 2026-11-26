@@ -1,11 +1,17 @@
 <template>
-    <!-- Collapsed trigger pill -->
-    <button class={triggerClass} type="button" onclick={handleToggle} aria-expanded={isExpandedStr} aria-label="Open prototype flow navigator">
-        <span class="fn__trigger-label-row">
-            <lightning-icon icon-name="utility:flow" size="x-small" alternative-text="Prototype flows"></lightning-icon>
-            <span class="fn__trigger-label">{activeFlow.label}</span>
-        </span>
-        <span class="fn__trigger-subtitle" aria-hidden="true">{activeFlow.subtitle}</span>
+    <!-- Fixed top bar — always visible, click to open the panel -->
+    <button class="fn__bar" type="button" onclick={handleToggle} aria-expanded={isExpandedStr} aria-label="Open prototype flow navigator">
+        <div class="fn__bar-brand">
+            <div class="fn__icon-wrap">
+                <lightning-icon icon-name="utility:flow" size="x-small" alternative-text="Prototype flows"></lightning-icon>
+            </div>
+            <span class="fn__bar-brand-label">Prototype Flows</span>
+        </div>
+        <div class="fn__bar-active-flow">
+            <span class="fn__bar-flow-name">{activeFlow.label}</span>
+            <span class="fn__bar-flow-description">{activeFlow.subtitle}</span>
+        </div>
+        <lightning-icon class="fn__bar-chevron" icon-name="utility:chevrondown" size="x-small" alternative-text="Open"></lightning-icon>
     </button>
 
     <!-- Left drawer panel -->

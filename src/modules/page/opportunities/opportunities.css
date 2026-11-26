@@ -22,6 +22,13 @@
     overflow: hidden;
 }
 
+/* Detail field inline icons — 12px per design; slds-button__icon_x-small is 8px,
+   no SLDS hook maps to 12px icon size */
+.opp-detail__icon .slds-button__icon {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
 /* Each step creates its own stacking context so the arrows
    z-index within each step stay local */
 .opp-path__step {
@@ -226,9 +233,50 @@
    Activity timeline spacing
    ============================================================ */
 
+/* ============================================================
+   Create Quote pulse
+   TO REMOVE: delete this block + class="opp-create-quote-pulse"
+              from lightning-button in opportunities.html
+   TO TUNE:   adjust animation-duration (1.5s), spread end (10px),
+              or iteration-count (3) below
+   ============================================================ */
+
+.opp-create-quote-pulse {
+    position: relative;
+    z-index: 1;
+    animation: opp-create-quote-pulse 1.5s ease-out infinite;
+    animation-delay: 0.3s;
+    border-radius: var(--slds-g-radius-border-1, 2px);
+}
+
+@keyframes opp-create-quote-pulse {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--slds-g-color-brand-base-60, #0176d3) 50%, transparent); }
+    70%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--slds-g-color-brand-base-60, #0176d3) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ============================================================
+   Activity timeline spacing
+   ============================================================ */
+
 .slds-timeline__item_expandable .slds-timeline__figure {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--slds-g-spacing-1, 4px);
+}
+
+.opp-timeline__trigger {
+    padding-left: var(--slds-g-spacing-3, 12px);
+}
+
+.opp-timeline__body-text {
+    padding-left: var(--slds-g-spacing-3, 12px);
+}
+
+/* Body must render above the ::before connector line (position: absolute, z-index: auto).
+   The connector remains visible in the padding-bottom gap between items. */
+.opp-timeline__body {
+    position: relative;
+    z-index: 1;
 }

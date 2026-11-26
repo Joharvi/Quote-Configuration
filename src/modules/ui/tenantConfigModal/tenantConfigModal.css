@@ -46,12 +46,11 @@
    Guidance paragraph
    ============================================================ */
 
-.tcm-guidance {
+.tcm-description {
     font-size: var(--slds-g-font-scale-1, 0.875rem);
-    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
     margin: 0;
     line-height: var(--slds-g-font-line-height-2, 1.375);
-    text-align: left;
 }
 
 /* ============================================================
@@ -84,20 +83,57 @@
 }
 
 /* ============================================================
-   Net-new coming soon
+   Net-new forms
    ============================================================ */
 
-.tcm-net-new {
+.tcm-net-new-form {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--slds-g-spacing-6, 2rem) var(--slds-g-spacing-4, 1rem);
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    padding: var(--slds-g-spacing-4, 1rem);
+    background-color: var(--slds-g-color-surface-container-1, #f9f9f9);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
 }
 
-.tcm-net-new__text {
+.tcm-net-new-form__title {
     font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    margin: 0;
+}
+
+.tcm-net-new-form__subtitle {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
     color: var(--slds-g-color-on-surface-1, #5c5c5c);
-    text-align: center;
+    margin: 0;
+    line-height: var(--slds-g-font-line-height-2, 1.375);
+}
+
+.tcm-net-new-form__row {
+    display: flex;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.tcm-net-new-form__row .tcm-net-new-field {
+    flex: 1;
+}
+
+.tcm-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    background-color: var(--slds-g-color-surface-container-2, #eef4ff);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+.tcm-info-note__icon {
+    flex-shrink: 0;
+}
+
+.tcm-info-note__text {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
     margin: 0;
     line-height: var(--slds-g-font-line-height-2, 1.375);
 }
@@ -162,5 +198,46 @@
     font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
     color: var(--slds-g-color-on-surface-1, #5c5c5c);
     margin: 0;
+    line-height: var(--slds-g-font-line-height-2, 1.375);
+}
+
+/* B-13 Slack downgrade warning */
+.tcm-downgrade-warning {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    background-color: var(--slds-g-color-error-base-90, #fddde3);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-error-1, #b60554);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+    padding: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.tcm-downgrade-warning__header {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.tcm-downgrade-warning__title {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-error-1, #b60554);
+}
+
+.tcm-downgrade-warning__body {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-error-1, #b60554);
+    margin: 0;
+    line-height: var(--slds-g-font-line-height-2, 1.375);
+}
+
+.tcm-downgrade-warning__list {
+    margin: 0;
+    padding-left: var(--slds-g-spacing-4, 1rem);
+}
+
+.tcm-downgrade-warning__list li {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-error-1, #b60554);
     line-height: var(--slds-g-font-line-height-2, 1.375);
 }

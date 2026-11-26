@@ -1,6 +1,11 @@
 import { LightningElement, track } from 'lwc';
 import { navigate } from '../../../router';
 import { getActiveFlowId, setActiveFlowId } from '../../data/flowConfig/flowConfig';
+import { clearQuoteData } from '../../data/productStore/productStore';
+import { closeQuoteSession } from '../../data/quoteSession/quoteSession';
+import { notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
+
+const BAR_HEIGHT = 48;
 
 const FLOWS = [
     {
@@ -15,11 +20,31 @@ const FLOWS = [
         subtitle: 'Tenant Configuration as a dedicated step after product selection',
         entryPath: '/opportunities',
     },
+    {
+        id: 'version-c',
+        label: 'Version C',
+        subtitle: 'Products auto-assign default org; inline tenant editing with Slack downgrade warning',
+        entryPath: '/opportunities',
+    },
+    {
+        id: 'version-d',
+        label: 'Version D',
+        subtitle: 'Dropdown action menu per product row — clearer labels for new users',
+        entryPath: '/opportunities',
+    },
 ];
 
 export default class FlowNavigator extends LightningElement {
     @track isExpanded = false;
     @track _activeFlowId = getActiveFlowId();
+
+    connectedCallback() {
+        document.documentElement.style.setProperty('--fn-bar-height', `${BAR_HEIGHT}px`);
+    }
+
+    disconnectedCallback() {
+        document.documentElement.style.removeProperty('--fn-bar-height');
+    }
 
     get flows() {
         return FLOWS.map((f) => ({
@@ -34,10 +59,6 @@ export default class FlowNavigator extends LightningElement {
 
     get panelClass() {
         return `fn__panel${this.isExpanded ? ' fn__panel_open' : ''}`;
-    }
-
-    get triggerClass() {
-        return `fn__trigger${this.isExpanded ? ' fn__trigger_hidden' : ''}`;
     }
 
     get isExpandedStr() {
@@ -55,6 +76,9 @@ export default class FlowNavigator extends LightningElement {
         this._activeFlowId = id;
         setActiveFlowId(id);
         this.isExpanded = false;
+        clearQuoteData();
+        notifyQuoteUpdate();
+        closeQuoteSession();
         navigate(flow.entryPath);
     }
 

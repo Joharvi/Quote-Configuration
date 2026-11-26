@@ -1,0 +1,95 @@
+<template>
+    <div class={panelClass}>
+
+        <!-- Header — always visible -->
+        <div class="rn-header">
+            <template lwc:if={isExpanded}>
+                <div class="rn-header__brand">
+                    <span class="rn-header__pulse" aria-hidden="true"></span>
+                    <span class="rn-header__title">Requirements</span>
+                </div>
+            </template>
+            <button
+                class="rn-toggle"
+                onclick={handleToggle}
+                title={toggleLabel}
+                aria-label={toggleLabel}
+                aria-expanded={isExpanded}>
+                <lightning-icon
+                    icon-name={toggleIcon}
+                    size="x-small"
+                    alternative-text={toggleLabel}>
+                </lightning-icon>
+            </button>
+        </div>
+
+        <!-- EXPANDED state -->
+        <template lwc:if={isExpanded}>
+            <div class="rn-scroll">
+
+                <!-- Flow section -->
+                <div class="rn-section">
+                    <p class="rn-label">Active Flow</p>
+                    <div class="rn-flow-row">
+                        <span class="rn-flow-badge">{currentFlow.label}</span>
+                        <span class="rn-flow-name">{currentFlow.name}</span>
+                    </div>
+                    <p class="rn-flow-desc">{currentFlow.description}</p>
+                </div>
+
+                <!-- Step section — only within quote flow -->
+                <template lwc:if={hasStep}>
+                    <div class="rn-divider"></div>
+                    <div class="rn-section">
+                        <p class="rn-label">Current Step</p>
+                        <p class="rn-step-name">{currentStep.stepLabel}</p>
+                        <p class="rn-step-desc">{currentStep.stepDescription}</p>
+                    </div>
+
+                    <!-- Requirements list -->
+                    <template lwc:if={hasRequirements}>
+                        <div class="rn-divider"></div>
+                        <div class="rn-section">
+                            <p class="rn-label">Aligned Requirements</p>
+                            <ul class="rn-req-list">
+                                <template for:each={currentStep.requirements} for:item="req">
+                                    <li key={req.id} class="rn-req-item">
+                                        <span class="rn-req-id">{req.id}</span>
+                                        <span class="rn-req-signal">{req.signal}</span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+
+                    <!-- Step with no specific requirements -->
+                    <template lwc:else>
+                        <div class="rn-divider"></div>
+                        <div class="rn-section rn-section_muted">
+                            <p class="rn-no-reqs">No specific aligned requirements mapped to this step.</p>
+                        </div>
+                    </template>
+                </template>
+
+            </div>
+        </template>
+
+        <!-- COLLAPSED state — vertical label -->
+        <template lwc:else>
+            <div class="rn-collapsed-body">
+                <span class="rn-collapsed-label">REQ</span>
+                <span class="rn-collapsed-flow">{currentFlow.label}</span>
+            </div>
+        </template>
+
+        <!-- Illustration — always at the bottom -->
+        <div class={illustrationClass}>
+            <img
+                src={illustrationSrc}
+                alt=""
+                class="rn-illustration__img"
+                aria-hidden="true" />
+        </div>
+
+    </div>
+</template>

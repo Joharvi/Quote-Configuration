@@ -1,0 +1,27 @@
+<template>
+    <ui-quote-step-shell
+        current-step="quote-review"
+        is-version-b={isVersionB}
+        is-saving={isSaving}
+        cancel-label={cancelLabel}
+        save-label={saveLabel}
+        save-disabled={saveDisabled}
+        submit-label={submitLabel}
+        next-label={nextLabel}
+        next-variant={nextVariant}
+        next-disabled={nextDisabled}
+        onsaveexit={handleSaveExit}
+        oncancel={handleCancel}
+        onback={handleBack}
+        onsave={handleSave}
+        onsubmit={handleSubmit}
+        onnext={handleNext}>
+
+        <div class="qrs-step-content">
+            <slot name="header"></slot>
+            <slot name="content"></slot>
+            <slot name="footer-hint"></slot>
+        </div>
+
+    </ui-quote-step-shell>
+</template>
