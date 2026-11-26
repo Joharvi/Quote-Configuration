@@ -1,1 +1,32 @@
-<template></template>
+<template>
+    <div class="qc-root">
+
+        <!-- Persistent header — never recreated during step navigation -->
+        <ui-page-header
+            class="qc-header"
+            variant="base"
+            icon-name="standard:quotes"
+            title="Quote Configurator"
+            meta-text="Quote: Q-00000 | Acme Corp NBA Core Edition | Approval Status: Quote Not Created"
+            label="Quote Configurator">
+            <div slot="actions">
+                <lightning-button-group>
+                    <lightning-button
+                        label="Save and Exit"
+                        variant="neutral"
+                        onclick={handleSaveExit}>
+                    </lightning-button>
+                    <lightning-button label="Sales Support" variant="brand"></lightning-button>
+                </lightning-button-group>
+            </div>
+        </ui-page-header>
+
+        <!-- Step outlet — only the step content swaps here, header stays above -->
+        <div class="qc-body">
+            <template lwc:if={stepCtor}>
+                <lwc:component lwc:is={stepCtor}></lwc:component>
+            </template>
+        </div>
+
+    </div>
+</template>

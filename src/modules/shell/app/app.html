@@ -38,10 +38,8 @@
                     <lightning-layout-item flexibility="auto" class="app-body__content-cell">
                         <div class="app-body__scroll-wrapper">
                             <div class="app-main">
-                                <div class={mainInnerClass}>
-                                    <!-- Router outlet -->
-                                    <lwc:component lwc:is={componentCtor} onnavigateback={handleNavigateBack}></lwc:component>
-                                </div>
+                                <!-- Router outlet — animation class applied directly so only the new element fades in -->
+                                <lwc:component class={mainInnerClass} lwc:is={componentCtor} onnavigateback={handleNavigateBack}></lwc:component>
                             </div>
                         </div>
                     </lightning-layout-item>

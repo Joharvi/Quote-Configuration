@@ -1,0 +1,32 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Suppress the step shell header; it is rendered once here instead */
+    --qsh-step-header-display: none;
+}
+
+.qc-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+
+.qc-header {
+    flex-shrink: 0;
+    display: block;
+}
+
+.qc-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Make the step component fill the body regardless of its own height setting */
+.qc-body > * {
+    flex: 1;
+    min-height: 0;
+}

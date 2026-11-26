@@ -24,13 +24,6 @@ import Reports from 'page/reports';
 import Dashboards from 'page/dashboards';
 import ProductBundles from 'page/productBundles';
 import QuoteConfigurator from 'page/quoteConfigurator';
-import QuoteHeader from 'page/quoteHeader';
-import QuoteProductSelection from 'page/quoteProductSelection';
-import QuoteTenantConfiguration from 'page/quoteTenantConfiguration';
-import QuotePricing from 'page/quotePricing';
-import QuoteBillingInformation from 'page/quoteBillingInformation';
-import QuoteSpecialTerms from 'page/quoteSpecialTerms';
-import QuoteReview from 'page/quoteReview';
 import QuotesList from 'page/quotesList';
 import QuoteDetail from 'page/quoteDetail';
 
@@ -48,13 +41,6 @@ const ROUTE_COMPONENTS = {
     'page-dashboards': Dashboards,
     'page-product-bundles': ProductBundles,
     'page-quote-configurator': QuoteConfigurator,
-    'page-quote-header': QuoteHeader,
-    'page-quote-product-selection': QuoteProductSelection,
-    'page-quote-tenant-configuration': QuoteTenantConfiguration,
-    'page-quote-pricing': QuotePricing,
-    'page-quote-billing-information': QuoteBillingInformation,
-    'page-quote-special-terms': QuoteSpecialTerms,
-    'page-quote-review': QuoteReview,
     'page-quotes-list': QuotesList,
     'page-quote-detail': QuoteDetail,
 };
@@ -333,11 +319,23 @@ export default class App extends LightningElement {
     }
 
     get mainInnerClass() {
-        return this._animFlip ? 'app-main__inner app-main__enter-b' : 'app-main__inner app-main__enter-a';
+        return this._animFlip ? 'app-main__enter-b' : 'app-main__enter-a';
     }
 
     get currentRouteComponent() {
-        return this.route?.component ?? '';
+        // Quote steps all resolve to page-quote-configurator now, so map the path
+        // back to the original component-name key that STEP_SUMMARIES uses.
+        const PATH_TO_REQ_KEY = {
+            '/quote/quote-header':        'page-quote-header',
+            '/quote/product-selection':   'page-quote-product-selection',
+            '/quote/tenant-configuration':'page-quote-tenant-configuration',
+            '/quote/pricing':             'page-quote-pricing',
+            '/quote/billing-information': 'page-quote-billing-information',
+            '/quote/special-terms':       'page-quote-special-terms',
+            '/quote/review':              'page-quote-review',
+        };
+        const path = this.route?.path;
+        return PATH_TO_REQ_KEY[path] ?? this.route?.component ?? '';
     }
 
     handleNavigateBack() {
