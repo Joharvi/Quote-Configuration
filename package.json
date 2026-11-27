@@ -10,7 +10,7 @@
     "build": "node scripts/prebuild-icons.mjs && vite build",
     "build:gh-pages": "node scripts/prebuild-icons.mjs && vite build --mode gh-pages",
     "preview": "vite preview",
-    "deploy": "npm run build:gh-pages && gh-pages -d dist --nojekyll -o github",
+    "deploy": "npm run build:gh-pages && gh-pages -d dist --nojekyll --repo https://github.com/Joharvi/Quote-Configuration.git",
     "clean": "rm -rf dist .vite node_modules",
     "test": "node --experimental-vm-modules --test tests/*.test.js"
   },
