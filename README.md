@@ -1,134 +1,84 @@
-# Quote Configurator Prototype — Project Wilson
+# Project Wilson — Quote Configurator Prototype
 
-An interactive UI prototype for the Quote Configurator flow targeting NBA Commercial Offering customers. Built with Lightning Web Components (LWC), Vite, and Salesforce Lightning Design System (SLDS v2).
+**[→ Open Live Prototype](https://salesforce-ux.github.io/slds-starter-kit-lwc/)**
 
-## Prerequisites
+---
 
-- Node.js 20 or later
-- npm
+## What This Is
 
-## Getting started
+An interactive prototype validating new quoting experiences for Portfolio 2.0 bundle customers (NBA Commercial Offering). The goal is to test four different seller workflows side-by-side — exploring where and how sellers should configure tenants, how guidance surfaces when something is wrong, and which interaction pattern best reduces quoting errors and time-to-close.
+
+The prototype covers a 7-step quoting journey across three live flows and one exploration variant.
+
+---
+
+## Flows Available
+
+| Flow | Status | Key Hypothesis |
+|------|--------|----------------|
+| **Flow A** — Inline Tenant Config | ✅ Live | Configuring tenant assignments directly within the product selection step keeps context visible and works best for experienced sellers |
+| **Flow B** — Dedicated Tenant Step | ✅ Live | Separating product selection and tenant configuration into two distinct steps reduces cognitive load and improves error recovery |
+| **Flow C** — Smart Defaults | ✅ Live | Auto-assigning tenants by default with proactive warnings (e.g. Slack downgrade) minimises seller intervention and reduces time-to-complete |
+| **Flow D** — Action Menu | 🔬 Exploration | Labeled action menus per product row improve discoverability for new sellers without slowing down power users |
+
+---
+
+## Quote Journey
+
+All flows navigate the same core quoting steps:
+
+1. **Quote Header** — Opportunity context and quote metadata
+2. **Product Selection** — Add Portfolio 2.0 bundle products
+3. **Tenant Configuration** *(Flow B only as a separate step)* — Assign orgs and fulfillment providers
+4. **Pricing** — Review pricing, discounts, and totals
+5. **Billing Information** — Billing schedule and preferences
+6. **Special Terms** — Non-standard terms and approvals
+7. **Review** — Final quote validation before submission
+
+---
+
+## Requirements Coverage
+
+The prototype maps to 58 requirements across 10 areas derived from stakeholder sessions (11/10 and 11/11):
+
+| Area | Requirements |
+|------|-------------|
+| Product Selection | 6 |
+| Tenant Management | 6 |
+| Rule Framework | 6 |
+| Asset-Aware Rules | 4 |
+| Entitlement & Usage | 4 |
+| Pricing | 9 |
+| Lifecycle & Governance | 7 |
+| Technical SKU Management | 5 |
+| Billing Architecture | 6 |
+| UX & Accessibility | 5 |
+
+---
+
+## How to Navigate
+
+1. Open the [live prototype](https://salesforce-ux.github.io/slds-starter-kit-lwc/)
+2. The **Home** page provides an overview and flow cards — click **Start Flow** on any card to begin
+3. A **Prototype Flows** bar at the top of every page lets you switch between flows at any time without losing your place
+4. Use the **Quotes** tab to explore the Quotes list and quote detail views
+5. The **App Launcher** (waffle icon, top-left) switches between the Sales app, Console layout, and Builder
+
+---
+
+## Key Design Principles
+
+- **Commercial SKUs only** — sellers see bundle-level products with list prices; technical SKUs are mapped behind the scenes and never exposed
+- **Rules surface guidance, not errors** — validation fires at the technical SKU level but presents seller-friendly messages
+- **Multi-tenant, multi-provider** — the quote supports assigning different orgs per product across Sales Cloud, Slack, and Spiff
+
+---
+
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-The dev server runs at `http://localhost:3000` (or the next available port) with hot reload.
-
-## Navigation
-
-The prototype uses a multi-app shell with an App Launcher (waffle icon, top-left). Switch between apps using the launcher.
-
-### Apps
-
-| App | URL prefix | Description |
-|-----|-----------|-------------|
-| Sales | `/app` | Standard tab navigation — the primary app for the quote flow |
-| Console App | `/console` | Console-style object switcher layout |
-| Builder | `/builder` | Builder layout (structural only) |
-
-### Pages (Sales app)
-
-Navigate using the top tab bar or by switching pages from the App Launcher.
-
-| Page | URL | Description |
-|------|-----|-------------|
-| Opportunities | `/app/opportunities` | Default landing page |
-| Accounts | `/app/accounts` | Accounts list |
-| Leads | `/app/leads` | Leads list |
-| Product Bundles | `/app/product-bundles` | Product bundle catalog |
-| Quote | `/app/quote` | **Quote Configurator entry point** |
-| Reports | `/app/reports` | Reports placeholder |
-| Dashboards | `/app/dashboards` | Dashboards placeholder |
-
-## Quote Configurator flow
-
-The quote flow is the core of this prototype. Access it via the **Quote** tab in the Sales app.
-
-### Step 1 — Quote Configurator (`/app/quote`)
-
-The parent configurator page. Hosts the `quoteIssuesWidget` which surfaces validation states and configuration actions.
-
-Widget states:
-- **Empty** — no products added yet
-- **Warning** — products added but configuration incomplete
-- **Issues** — one or more blocking issues (e.g. missing tenant assignment)
-- **Valid** — all products configured and ready
-
-### Step 2 — Product Selection (`/app/quote/product-selection`)
-
-Reached from the Quote Configurator page. Lists available products for the quote.
-
-For each product, a **pencil icon** opens the Tenant Configuration modal to assign an org.
-
-### Step 3 — Tenant Configuration (`/app/quote/tenant-configuration`)
-
-A dedicated tenant configuration page (also accessible as a modal from product rows and issue detail links).
-
-#### Tenant Configuration Modal
-
-Opened from three entry points:
-1. Pencil icon on a product row in Product Selection
-2. "Configure Tenant" button in the Issues Widget header
-3. "Configure Tenant" link in an individual issue detail row
-
-The modal lets the user:
-- Select an existing org (Production or Sandbox)
-- Choose **"Provision net-new"** *(stubbed — not completable in this prototype)*
-
-Org data (static, for prototyping purposes):
-
-| Org | ID | Type |
-|-----|----|------|
-| Production | 00D50000000xxxx | Production |
-| Sandbox | 00D50000000yyyy | Sandbox |
-
-Re-opening the modal for an already-configured product pre-loads the previously saved assignment.
-
-## Project structure
-
-```
-src/
-├── modules/
-│   ├── page/               # Route views (one per route)
-│   │   ├── quoteConfigurator/     # Quote parent page
-│   │   ├── quoteProductSelection/ # Product selection step
-│   │   ├── quoteTenantConfiguration/ # Tenant config page
-│   │   └── ...                    # Other app pages
-│   ├── ui/                 # Reusable components
-│   │   ├── quoteIssuesWidget/     # Issues/valid state widget
-│   │   ├── tenantConfigModal/     # Tenant assignment modal
-│   │   └── ...
-│   ├── data/               # Data modules (product store, flow config, quote session)
-│   └── shell/              # App shell, layout, theme
-├── routes.config.js        # All route definitions
-├── apps.config.js          # App definitions and nav structure
-└── index.js                # Entry point
-```
-
-## Available scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server with hot reload |
-| `npm run build` | Production build (path routing) |
-| `npm run build:gh-pages` | Build for GitHub Pages (hash routing) |
-| `npm run deploy` | Build and deploy to `gh-pages` branch |
-| `npm test` | Run routing tests |
-| `npm run clean` | Remove `dist/`, `.vite/`, `node_modules/` |
-
-## Deploying to GitHub Pages
-
-```bash
-npm run deploy
-```
-
-This builds the project with hash routing and pushes `dist/` to the `gh-pages` branch on `origin`. GitHub Pages must be set to **Deploy from a branch → gh-pages**.
-
-## Stack
-
-- [Lightning Web Components (LWC)](https://developer.salesforce.com/docs/component-library/documentation/en/lwc)
-- [Salesforce Lightning Design System (SLDS)](https://lightningdesignsystem.com)
-- [Vite](https://vitejs.dev)
-- Lightning Base Components
+Runs at `http://localhost:3000`. To deploy: `npm run deploy` (builds and pushes to `gh-pages`).

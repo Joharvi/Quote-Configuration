@@ -243,8 +243,8 @@
 }
 
 .home-flow-card__badge_exploration {
-    background-color: var(--slds-g-color-surface-2, #f3f0ff);
-    color: var(--slds-g-color-on-surface-3, #5a3fc0);
+    background-color: var(--slds-g-color-info-container-1, #e8f4fd);
+    color: var(--slds-g-color-on-info-1, #014486);
 }
 
 .home-flow-card__title {
