@@ -1,5 +1,7 @@
 # Quote Configurator — UX Prototype
 
+**[→ Open Live Prototype](https://joharvi.github.io/Quote-Configuration/#/app)**
+
 A front-end prototype built to validate quoting workflow designs for enterprise software sales. This project explores four distinct interaction patterns side-by-side, testing where and how sales reps should configure product bundles, how guidance surfaces when something is wrong, and which pattern best reduces configuration errors and time-to-close.
 
 ---
