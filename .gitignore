@@ -24,3 +24,13 @@ salesforce-lightning-design-system-icons/
 
 # Logs
 *.log
+
+# Tests (local only)
+tests/
+
+# Confidential client documents — never push to external repos
+Flow C - Product Requirements.md
+net_new_environment_quote_instructions.md
+portfolio_2_0_products.md
+THE NBA DRAFT  - ASSUMPTIONS.csv
+THE NBA DRAFT  - MASTER TAB.csv
