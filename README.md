@@ -1,6 +1,6 @@
 # Project Wilson — Quote Configurator Prototype
 
-**[→ Open Live Prototype](https://salesforce-ux.github.io/slds-starter-kit-lwc/)**
+**[→ Open Live Prototype](https://git.soma.salesforce.com/pages/jgarciaconde/Quote-Configurator-V1.0/)**
 
 ---
 
@@ -58,7 +58,7 @@ The prototype maps to 58 requirements across 10 areas derived from stakeholder s
 
 ## How to Navigate
 
-1. Open the [live prototype](https://salesforce-ux.github.io/slds-starter-kit-lwc/)
+1. Open the [live prototype](https://git.soma.salesforce.com/pages/jgarciaconde/Quote-Configurator-V1.0/)
 2. The **Home** page provides an overview and flow cards — click **Start Flow** on any card to begin
 3. A **Prototype Flows** bar at the top of every page lets you switch between flows at any time without losing your place
 4. Use the **Quotes** tab to explore the Quotes list and quote detail views
