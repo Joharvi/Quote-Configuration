@@ -49,8 +49,8 @@ export const FLOWS = [
         description:
             'Intelligent defaults auto-assign existing tenants to products. Sellers only intervene when exceptions arise, with proactive warnings (e.g., Slack downgrade). Hypothesis: defaults reduce time-to-complete.',
         entryPath: '/opportunities',
-        badge: 'In Progress',
-        badgeVariant: 'in-progress',
+        badge: 'Live',
+        badgeVariant: 'live',
         steps: [
             'Quote Header',
             'Product Selection',

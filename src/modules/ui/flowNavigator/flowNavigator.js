@@ -1,5 +1,5 @@
 import { LightningElement, track } from 'lwc';
-import { navigate } from '../../../router';
+import { navigate, subscribe } from '../../../router';
 import { getActiveFlowId, setActiveFlowId } from '../../data/flowConfig/flowConfig';
 import { clearQuoteData } from '../../data/productStore/productStore';
 import { closeQuoteSession } from '../../data/quoteSession/quoteSession';
@@ -11,13 +11,18 @@ const BAR_HEIGHT = 48;
 export default class FlowNavigator extends LightningElement {
     @track isExpanded = false;
     @track _activeFlowId = getActiveFlowId();
+    _unsubscribeRouter = null;
 
     connectedCallback() {
         document.documentElement.style.setProperty('--fn-bar-height', `${BAR_HEIGHT}px`);
+        this._unsubscribeRouter = subscribe(() => {
+            this._activeFlowId = getActiveFlowId();
+        });
     }
 
     disconnectedCallback() {
         document.documentElement.style.removeProperty('--fn-bar-height');
+        if (this._unsubscribeRouter) this._unsubscribeRouter();
     }
 
     get flows() {

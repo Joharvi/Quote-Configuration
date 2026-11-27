@@ -34,7 +34,7 @@
     display: flex;
     align-items: center;
     gap: var(--slds-g-spacing-2, 0.5rem);
-    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
     font-weight: var(--slds-g-font-weight-6, 600);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -75,8 +75,13 @@
     display: flex;
     align-items: center;
     gap: var(--slds-g-spacing-1, 0.25rem);
-    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
+    font-size: var(--slds-g-font-scale-1, 0.875rem);
     color: color-mix(in oklab, var(--slds-g-color-on-accent-1, #ffffff), transparent 35%);
+}
+
+.home-hero__eyebrow lightning-icon,
+.home-hero__meta-item lightning-icon {
+    filter: brightness(0) invert(1);
 }
 
 .home-hero__illustration {
@@ -113,7 +118,7 @@
 
 .home-context__card {
     background-color: var(--slds-g-color-surface-1, #ffffff);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-4, 0.75rem);
     border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #e5e5e5);
     padding: var(--slds-g-spacing-6, 1.5rem);
     display: flex;
@@ -133,7 +138,7 @@
 }
 
 .home-context__card-body {
-    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
+    font-size: var(--slds-g-font-scale-1, 0.875rem);
     line-height: 1.55;
     color: var(--slds-g-color-on-surface-3, #706e6b);
     margin: 0;
@@ -191,7 +196,7 @@
     flex-direction: column;
     background-color: var(--slds-g-color-surface-1, #ffffff);
     border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #e5e5e5);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+    border-radius: var(--slds-g-radius-border-4, 0.75rem);
     padding: var(--slds-g-spacing-6, 1.5rem);
     gap: var(--slds-g-spacing-4, 1rem);
     transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -228,8 +233,8 @@
 }
 
 .home-flow-card__badge_live {
-    background-color: var(--slds-g-color-surface-2, #eaf4fe);
-    color: var(--slds-g-color-on-surface-3, #0176d3);
+    background-color: var(--slds-g-color-success-container-1, #ebf7e6);
+    color: var(--slds-g-color-on-success-1, #2e7d32);
 }
 
 .home-flow-card__badge_in-progress {
@@ -264,7 +269,7 @@
 }
 
 .home-flow-card__steps-label {
-    font-size: var(--slds-g-font-scale-neg-3, 0.6875rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
     font-weight: var(--slds-g-font-weight-6, 600);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -287,7 +292,7 @@
     display: flex;
     align-items: center;
     gap: var(--slds-g-spacing-2, 0.5rem);
-    font-size: var(--slds-g-font-scale-neg-2, 0.75rem);
+    font-size: var(--slds-g-font-scale-neg-1, 0.8125rem);
     color: var(--slds-g-color-on-surface-2, #3e3e3c);
 }
 
@@ -300,7 +305,7 @@
     height: 18px;
     border-radius: 50%;
     background-color: var(--slds-g-color-brand-base-10, #eaf4fe);
-    color: var(--slds-g-color-brand-base-50, #0176d3);
+    color: var(--slds-g-color-brand-base-100, #e8f4ff);
     font-size: var(--slds-g-font-scale-neg-2, 0.625rem);
     font-weight: var(--slds-g-font-weight-7, 700);
     flex-shrink: 0;
