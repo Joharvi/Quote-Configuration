@@ -25,7 +25,7 @@ export const apps = [
     icon: 'utility:home',
     pathPrefix: '/app',
     defaultPath: '/app',
-    pages: ['home', 'accounts', 'opportunities', 'contacts'],
+    pages: ['home', 'accounts', 'opportunities', 'quotes', 'contacts'],
   },
   {
     id: 'console',

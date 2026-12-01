@@ -1,7 +1,5 @@
 import { LightningElement } from 'lwc';
 import { subscribe, navigate, linkHref } from '../../../router';
-import { isQuoteSessionActive, subscribeQuoteSession } from '../../data/quoteSession/quoteSession';
-import { hasSubmittedQuotes, subscribeQuotesStore } from '../../data/quotesStore/quotesStore';
 import { routes } from '../../../routes.config';
 import {
     apps,
@@ -11,6 +9,7 @@ import {
     DEFAULT_APP_ID,
 } from '../../../apps.config';
 import { toggleSLDS, activeSLDSVersion, STORAGE_KEY_SLDS_VERSION } from '../../../build/slds-loader';
+import { isQuoteSessionActive, subscribeQuoteSession } from '../../data/quoteSession/quoteSession';
 import Home from 'page/home';
 import IconTest from 'page/iconTest';
 import Contacts from 'page/contacts';
@@ -75,7 +74,6 @@ export default class App extends LightningElement {
     _handleSystemColorSchemeChange = null;
     _currentApp = getPersistedAppId() || DEFAULT_APP_ID;
     _quoteTabVisible = isQuoteSessionActive();
-    _quotesTabVisible = hasSubmittedQuotes();
     selectedPanel = 'agentforce_panel';
     isPanelOpen = false;
     _animFlip = false;
@@ -116,29 +114,22 @@ export default class App extends LightningElement {
     /** Pages exposed in the current app's primary nav (Standard tabs). */
     get navItems() {
         const app = getAppById(this._currentApp) || getAppById(DEFAULT_APP_ID);
-        const baseItems = app.pages
+        const items = app.pages
             .map((pageId) => NAV_PAGE_TO_ROUTE[pageId])
             .filter(Boolean)
             .map((r) => {
                 const path = r.navPath ?? r.path;
                 return { page: r.navPage, label: r.navLabel, path, href: linkHref(path) };
             });
-        const injected = [];
-        if (this._quoteTabVisible && app.id === 'standard') {
-            const quoteRoute = NAV_PAGE_TO_ROUTE['quoteConfigurator'];
-            if (quoteRoute) {
-                const path = quoteRoute.navPath ?? quoteRoute.path;
-                injected.push({ page: quoteRoute.navPage, label: quoteRoute.navLabel, path, href: linkHref(path) });
+        if (app.id === 'standard' && this._quoteTabVisible) {
+            const r = NAV_PAGE_TO_ROUTE['quoteConfigurator'];
+            if (r) {
+                const oppIndex = items.findIndex((i) => i.page === 'opportunities');
+                const insertAt = oppIndex >= 0 ? oppIndex + 1 : items.length;
+                items.splice(insertAt, 0, { page: r.navPage, label: r.navLabel, path: r.navPath ?? r.path, href: linkHref(r.navPath ?? r.path) });
             }
         }
-        if (this._quotesTabVisible && app.id === 'standard') {
-            const quotesRoute = NAV_PAGE_TO_ROUTE['quotes'];
-            if (quotesRoute) {
-                const path = quotesRoute.navPath ?? quotesRoute.path;
-                injected.push({ page: quotesRoute.navPage, label: quotesRoute.navLabel, path, href: linkHref(path) });
-            }
-        }
-        return injected.length > 0 ? [...injected, ...baseItems] : baseItems;
+        return items;
     }
 
     /**
@@ -171,9 +162,6 @@ export default class App extends LightningElement {
         this._sldsVersion = activeSLDSVersion();
         this._unsubscribeQuoteSession = subscribeQuoteSession((active) => {
             this._quoteTabVisible = active;
-        });
-        this._unsubscribeQuotesStore = subscribeQuotesStore((quotes) => {
-            this._quotesTabVisible = quotes.length > 0;
         });
         this.unsubscribe = subscribe((route) => {
             const prevComponent = this.route?.component;
@@ -246,7 +234,6 @@ export default class App extends LightningElement {
     disconnectedCallback() {
         this.unsubscribe?.();
         this._unsubscribeQuoteSession?.();
-        this._unsubscribeQuotesStore?.();
         document.documentElement.classList.remove('builder-active');
         this._unbindSystemColorScheme();
     }
