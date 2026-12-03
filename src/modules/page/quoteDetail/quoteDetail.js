@@ -5,6 +5,7 @@ import { getCurrentRoute, navigate } from '../../../router';
 import { getQuoteById } from '../../data/quotesStore/quotesStore';
 import { getQuoteIssues } from '../../data/quoteIssues/quoteIssues';
 import { loadAssignments, saveAssignments } from '../../data/productStore/productStore';
+import { getTechnicalSkusById } from '../../data/catalogStore/catalogStore';
 import { onQuoteUpdate, notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
 
 export default class QuoteDetail extends LightningElement {
@@ -88,6 +89,8 @@ export default class QuoteDetail extends LightningElement {
                 modalDescription: 'Assign this product to an existing org or provision a brand-new environment.',
                 productName,
                 productProvider,
+                quantity: target ? (target.quantity || 1) : 1,
+                technicalSkus: target ? (target.technicalSkus || getTechnicalSkusById(target.id)) : [],
                 initialAssignment: existing,
             });
 

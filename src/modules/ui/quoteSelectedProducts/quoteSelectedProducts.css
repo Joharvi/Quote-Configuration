@@ -134,25 +134,17 @@
 }
 
 .qsp-product-cell {
-    gap: var(--slds-g-spacing-2, 0.5rem);
+    gap: var(--slds-g-spacing-1, 0.25rem);
 }
 
 .qsp-warning-icon {
     color: var(--slds-g-color-warning-1, #8c4b02);
 }
 
-.qsp-product-link {
-    color: var(--slds-g-color-brand-base-60, #0176d3);
-    text-decoration: none;
-}
-
-.qsp-product-link:hover {
-    text-decoration: underline;
-}
-
-.qsp-product-link_wrap {
+.qsp-product-name_wrap {
     white-space: normal;
     word-break: break-word;
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
 }
 
 .qsp-col-name {
@@ -181,6 +173,39 @@
 
 .qsp-tenant-select {
     display: block;
+}
+
+.qsp-child-tenant-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+    margin: var(--slds-g-spacing-1, 0.25rem) 0 0;
+    /* ~2px 8px; no SLDS spacing hook maps to 2px */
+    padding: 2px var(--slds-g-spacing-2, 0.5rem);
+    background-color: var(--slds-g-color-warning-base-95, #fef7ee);
+    /*border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-warning-base-50, #dd7a01);*/
+    border-radius: var(--slds-g-radius-border-1, 0.25rem);
+    /* 11px; no SLDS font-scale token maps to this value */
+    font-size: 11px;
+    font-weight: var(--slds-g-font-weight-6, 600);
+    color: var(--slds-g-color-warning-1, #8c4b02);
+    white-space: nowrap;
+}
+
+.qsp-warning-icon-sm {
+    color: var(--slds-g-color-warning-1, #8c4b02);
+    flex-shrink: 0;
+}
+
+.qsp-name-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+}
+
+.qsp-type-badge {
+    flex-shrink: 0;
 }
 
 .qsp-row-actions {

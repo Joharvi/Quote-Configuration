@@ -3,7 +3,8 @@ import TenantConfigModal from 'ui/tenantConfigModal';
 import TenantSummaryModal from 'ui/tenantSummaryModal';
 import { navigate } from '../../../router';
 import { getQuoteIssues } from '../../data/quoteIssues/quoteIssues';
-import { loadAssignments, saveAssignments } from '../../data/productStore/productStore';
+import { loadProducts, loadAssignments, saveAssignments } from '../../data/productStore/productStore';
+import { getTechnicalSkusById } from '../../data/catalogStore/catalogStore';
 import { onQuoteUpdate, notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
 
 export default class QuoteRecord extends LightningElement {
@@ -48,40 +49,33 @@ export default class QuoteRecord extends LightningElement {
     }
 
     handleConfigureQuote() {
-        navigate('/quote');
+        navigate('/quote/product-selection');
     }
 
     async handleManageTenant() {
-        if (this._hasIssues) {
-            // Troubleshoot path: open config modal for the first unassigned product
-            const { firstUnassigned } = getQuoteIssues();
-            const target = firstUnassigned || null;
-            const productName = target ? target.name : 'Quote Tenant';
-            const productProvider = target ? (target.provider || 'force.com') : 'force.com';
-            const productId = target ? target.id : null;
-            const existing = productId ? (loadAssignments()[productId] || null) : null;
+        const { firstUnassigned } = getQuoteIssues();
+        const products = loadProducts();
+        const target = firstUnassigned || products[0] || null;
+        const productName = target ? target.name : 'Quote Tenant';
+        const productProvider = target ? (target.provider || 'force.com') : 'force.com';
+        const productId = target ? target.id : null;
+        const existing = productId ? (loadAssignments()[productId] || null) : null;
 
-            const result = await TenantConfigModal.open({
-                size: 'large',
-                label: 'Tenant & Fulfillment Configuration',
-                modalDescription: 'Assign this product to an existing org or provision a brand-new environment.',
-                productName,
-                productProvider,
-                initialAssignment: existing,
-            });
+        const result = await TenantConfigModal.open({
+            size: 'large',
+            label: 'Maintain Tenant Information',
+            productName,
+            productProvider,
+            quantity: target ? (target.quantity || 1) : 1,
+            technicalSkus: target ? (target.technicalSkus || getTechnicalSkusById(target.id)) : [],
+            initialAssignment: existing,
+        });
 
-            if (result && productId) {
-                const assignments = loadAssignments();
-                assignments[productId] = result;
-                saveAssignments(assignments);
-                notifyQuoteUpdate();
-            }
-        } else {
-            // All tenants configured: open the summary overview modal
-            await TenantSummaryModal.open({
-                size: 'large',
-                label: 'Tenant Configuration Overview',
-            });
+        if (result && productId) {
+            const assignments = loadAssignments();
+            assignments[productId] = result;
+            saveAssignments(assignments);
+            notifyQuoteUpdate();
         }
     }
 }

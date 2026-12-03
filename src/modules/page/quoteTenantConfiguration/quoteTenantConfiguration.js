@@ -5,6 +5,7 @@ import { getActiveFlowId } from '../../data/flowConfig/flowConfig';
 import { loadProducts, saveProducts, loadAssignments, saveAssignments } from '../../data/productStore/productStore';
 import { onQuoteUpdate, notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
 import { getTenantSelectOptions, getOrgById, buildAssignmentFromOrg } from '../../data/tenantStore/tenantStore';
+import { getTechnicalSkusById } from '../../data/catalogStore/catalogStore';
 
 export default class QuoteTenantConfiguration extends LightningElement {
     @track _selectedProducts = [];
@@ -35,7 +36,7 @@ export default class QuoteTenantConfiguration extends LightningElement {
         return this._selectedProducts.map(p => {
             const assignment = this._tenantAssignments[p.id];
             const isAssigned = !!assignment;
-            const tenantOrgId = (assignment && assignment.mode === 'existing') ? (assignment.orgId || '') : '';
+            const tenantOrgId = (assignment && assignment.mode === 'existing') ? (assignment.orgId || '') : 'prod';
             const tenantDisplay = isAssigned
                 ? `${assignment.environment} · ${assignment.orgDisplayId}`
                 : 'Not configured';
@@ -109,7 +110,7 @@ export default class QuoteTenantConfiguration extends LightningElement {
         const productId = event.detail.id;
         const product = this._selectedProducts.find(p => p.id === productId);
         if (!product) return;
-        await this._openTenantModal(productId, product.name, product.provider, null);
+        await this._openTenantModal(productId, product);
     }
 
     async handleAddNewTenant(event) {
@@ -119,12 +120,13 @@ export default class QuoteTenantConfiguration extends LightningElement {
 
         const result = await TenantConfigModal.open({
             size: 'large',
-            label: 'Add Tenant',
-            modalDescription: 'Assign an additional environment to this product. It will be provisioned alongside the default tenant.',
+            label: 'Maintain Tenant Information',
             productName: product.name,
             productProvider: product.provider || 'force.com',
+            quantity: product.quantity || 0,
+            accountName: 'Goodyear Tire & Rubber Company',
+            technicalSkus: product.technicalSkus || getTechnicalSkusById(product.id),
             initialAssignment: null,
-            initialMode: null,
         });
 
         if (result) {
@@ -151,16 +153,17 @@ export default class QuoteTenantConfiguration extends LightningElement {
         navigate('/quote/product-selection');
     }
 
-    async _openTenantModal(productId, productName, productProvider, initialMode) {
+    async _openTenantModal(productId, product) {
         const existing = this._tenantAssignments[productId] || null;
         const result = await TenantConfigModal.open({
             size: 'large',
-            label: 'Tenant & Fulfillment Configuration',
-            modalDescription: 'Assign this product to an existing org or provision a brand-new environment.',
-            productName,
-            productProvider: productProvider || 'force.com',
+            label: 'Maintain Tenant Information',
+            productName: product.name,
+            productProvider: product.provider || 'force.com',
+            quantity: product.quantity || 0,
+            accountName: 'Goodyear Tire & Rubber Company',
+            technicalSkus: product.technicalSkus || getTechnicalSkusById(product.id),
             initialAssignment: existing,
-            initialMode: initialMode || null,
         });
         if (result) {
             this._tenantAssignments = { ...this._tenantAssignments, [productId]: result };

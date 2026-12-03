@@ -57,19 +57,33 @@
                             onkeydown={handleCatalogKeydown}
                             aria-label={product.selectLabel}>
                             <td role="gridcell">
-                                <div class="slds-truncate" title={product.name}>
-                                    <a
-                                        href="javascript:void(0)"
-                                        class="qpc-product-link"
-                                        tabindex="-1"
+                                <div class="qpc-name-cell">
+                                    <span
+                                        class="slds-current-color qpc-product-icon"
                                         data-id={product.id}
                                         onmouseenter={handleNameEnter}
-                                        onmouseleave={handleNameLeave}
-                                    >{product.name}</a>
+                                        onmouseleave={handleNameLeave}>
+                                        <lightning-icon
+                                            icon-name="utility:info"
+                                            size="x-small"
+                                            alternative-text="View technical SKUs">
+                                        </lightning-icon>
+                                    </span>
+                                    <span class="qpc-name-cell__text" title={product.name}>
+                                        <span class="qpc-product-name">{product.name}</span>
+                                    </span>
+                                    <template if:true={product.typeLabel}>
+                                        <lightning-badge label={product.typeLabel} class={product.typeBadgeClass}></lightning-badge>
+                                    </template>
                                 </div>
                             </td>
                             <td role="gridcell" class="qpc-col-price">
-                                <div class="slds-truncate" title={product.price}>{product.price}</div>
+                                <div class="qpc-price-cell">
+                                    <span class="qpc-price">{product.price}</span>
+                                    <template if:true={product.showAdded}>
+                                        <span class="qpc-added-label">Added</span>
+                                    </template>
+                                </div>
                             </td>
                         </tr>
                     </template>

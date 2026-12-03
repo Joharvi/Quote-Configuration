@@ -1,75 +1,166 @@
-/* ============================================================
-   Host — sets modal content width to 960px (large) content area
-   ============================================================ */
-
 :host {
     display: block;
 }
 
 /* ============================================================
-   Body flex container — 16px gap between all sections
+   Body flex container
    ============================================================ */
 
 .tcm-body-content {
     display: flex;
     flex-direction: column;
-    gap: var(--slds-g-spacing-4, 1rem);
+    gap: var(--slds-g-spacing-5, 1.25rem);
 }
 
 /* ============================================================
-   Product-context notification
+   Section — shared card-like container
    ============================================================ */
 
-.tcm-notification {
+.tcm-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    padding: var(--slds-g-spacing-4, 1rem);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #dddbda);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+}
+
+/* ── Section 1: Product Selected Details — info container ── */
+
+.tcm-section_product {
+    background-color: var(--slds-g-color-info-container-1, #eaf4ff);
+    border-color: var(--slds-g-color-info-base-50, #0176d3);
+    color: var(--slds-g-color-on-info-1, #032d60);
+}
+
+.tcm-sku-badge-row {
     display: flex;
     align-items: center;
     gap: var(--slds-g-spacing-3, 0.75rem);
-    background-color: var(--slds-g-color-warning-container-1, #f9e3b6);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
-    padding: var(--slds-g-spacing-3, 0.75rem);
-    overflow: hidden;
+    flex-wrap: wrap;
 }
 
-.tcm-notification__icon {
-    flex-shrink: 0;
+.tcm-commercial-sku-badge {
+    --slds-c-badge-color-background: var(--slds-g-color-info-container-1, #eaf4ff);
+    --slds-c-badge-text-color: var(--slds-g-color-on-info-1, #032d60);
 }
 
-.tcm-notification__text {
+.tcm-product-name {
     font-size: var(--slds-g-font-size-base, 13px);
     font-weight: var(--slds-g-font-weight-6, 590);
-    color: var(--slds-g-color-on-warning-1, #8c4b02);
-    margin: 0;
-    line-height: var(--slds-g-font-line-height-2, 1.375);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
 }
 
-/* ============================================================
-   Guidance paragraph
-   ============================================================ */
+.tcm-product-meta {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
 
-.tcm-description {
-    font-size: var(--slds-g-font-scale-1, 0.875rem);
+/* ── Section titles ── */
+
+.tcm-section__title {
+    font-size: var(--slds-g-font-scale-2, 1.125rem);
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    margin: 0;
+}
+
+.tcm-section__subtitle {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
     color: var(--slds-g-color-on-surface-1, #5c5c5c);
     margin: 0;
     line-height: var(--slds-g-font-line-height-2, 1.375);
 }
 
-/* ============================================================
-   Radio group — horizontal layout
-   ============================================================ */
+/* ── Section 2: Account Details — 2-column grid ── */
 
-.tcm-radio-group {
-    display: block;
+.tcm-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-5, 1.25rem);
 }
 
-/*
- * Intentional SLDS class override: lightning-radio-group has no horizontal-layout prop.
- * Synthetic shadow makes this the only viable approach without raw <input> elements.
- * slds/no-slds-class-overrides warning is expected and accepted here.
- */
-.tcm-radio-group .slds-form-element__control {
-    display: flex;
-    flex-direction: row;
-    gap: var(--slds-g-spacing-4, 1rem);
+/* ── Section 3: Org Details ── */
+
+.tcm-org-instructions {
+    font-size: var(--slds-g-font-size-base, 13px);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    margin: 0;
+    line-height: var(--slds-g-font-line-height-2, 1.375);
+}
+
+.tcm-org-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--slds-g-spacing-3, 0.75rem) var(--slds-g-spacing-5, 1.25rem);
+}
+
+/* ── Section 4: Child SKUs ── */
+
+.tcm-table-wrap {
+    overflow-x: auto;
+}
+
+.tcm-child-table {
+    font-size: var(--slds-g-font-size-base, 13px);
+}
+
+.tcm-child-col-provider {
+    min-width: var(--slds-g-sizing-13, 10rem);
+}
+
+.tcm-child-col-tenant {
+    /* No SLDS hook for 16rem — intentional table column sizing */
+    min-width: 16rem;
+}
+
+.tcm-child-col-status {
+    /* No SLDS hook for 6rem — intentional table column sizing */
+    min-width: 6rem;
+}
+
+.tcm-provider-name {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 590);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+}
+
+.tcm-tenant-count-label {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    margin-top: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.tcm-child-tenant-cell {
+    display: table-cell;
+    vertical-align: top;
+    padding-top: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.tcm-defaulted-label {
+    display: block;
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    margin-top: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.tcm-create-tenant-btn {
+    display: block;
+    margin-top: var(--slds-g-spacing-2, 0.5rem);
+}
+
+/* Status badges */
+
+.tcm-status-complete {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 590);
+    color: var(--slds-g-color-success-base-50, #2e844a);
+}
+
+.tcm-status-incomplete {
+    font-size: var(--slds-g-font-size-base, 13px);
+    font-weight: var(--slds-g-font-weight-6, 590);
+    color: var(--slds-g-color-error-1, #c23934);
 }
 
 /* ============================================================
@@ -80,164 +171,4 @@
     font-size: var(--slds-g-font-size-base, 13px);
     color: var(--slds-g-color-error-1, #b60554);
     margin: 0;
-}
-
-/* ============================================================
-   Net-new forms
-   ============================================================ */
-
-.tcm-net-new-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--slds-g-spacing-3, 0.75rem);
-    padding: var(--slds-g-spacing-4, 1rem);
-    background-color: var(--slds-g-color-surface-container-1, #f9f9f9);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
-}
-
-.tcm-net-new-form__title {
-    font-size: var(--slds-g-font-size-base, 13px);
-    font-weight: var(--slds-g-font-weight-7, 700);
-    color: var(--slds-g-color-on-surface-2, #2e2e2e);
-    margin: 0;
-}
-
-.tcm-net-new-form__subtitle {
-    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
-    color: var(--slds-g-color-on-surface-1, #5c5c5c);
-    margin: 0;
-    line-height: var(--slds-g-font-line-height-2, 1.375);
-}
-
-.tcm-net-new-form__row {
-    display: flex;
-    gap: var(--slds-g-spacing-3, 0.75rem);
-}
-
-.tcm-net-new-form__row .tcm-net-new-field {
-    flex: 1;
-}
-
-.tcm-info-note {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--slds-g-spacing-2, 0.5rem);
-    padding: var(--slds-g-spacing-3, 0.75rem);
-    background-color: var(--slds-g-color-surface-container-2, #eef4ff);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
-}
-
-.tcm-info-note__icon {
-    flex-shrink: 0;
-}
-
-.tcm-info-note__text {
-    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
-    color: var(--slds-g-color-on-surface-2, #2e2e2e);
-    margin: 0;
-    line-height: var(--slds-g-font-line-height-2, 1.375);
-}
-
-/* ============================================================
-   Existing-org section
-   ============================================================ */
-
-.tcm-org-section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--slds-g-spacing-3, 0.75rem);
-}
-
-.tcm-org-controls {
-    display: flex;
-    gap: var(--slds-g-spacing-3, 0.75rem);
-    align-items: flex-end;
-}
-
-.tcm-org-search {
-    flex: 1;
-}
-
-.tcm-env-filter {
-    min-width: var(--slds-g-sizing-13, 10rem);
-}
-
-/* ============================================================
-   Org table
-   ============================================================ */
-
-.tcm-table-wrap {
-    overflow-x: auto;
-}
-
-.tcm-org-table {
-    font-size: var(--slds-g-font-size-base, 13px);
-}
-
-.tcm-col-select {
-    width: var(--slds-g-sizing-10, 3rem);
-}
-
-.tcm-org-row {
-    cursor: pointer;
-}
-
-.tcm-org-row:hover td {
-    background-color: var(--slds-g-color-surface-container-1, #f9f9f9);
-}
-
-.tcm-org-row_selected td {
-    background-color: var(--slds-g-color-surface-container-3, #cfe9fe);
-}
-
-/* ============================================================
-   Quantity-allocation note
-   ============================================================ */
-
-.tcm-alloc-note {
-    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
-    color: var(--slds-g-color-on-surface-1, #5c5c5c);
-    margin: 0;
-    line-height: var(--slds-g-font-line-height-2, 1.375);
-}
-
-/* B-13 Slack downgrade warning */
-.tcm-downgrade-warning {
-    display: flex;
-    flex-direction: column;
-    gap: var(--slds-g-spacing-2, 0.5rem);
-    background-color: var(--slds-g-color-error-base-90, #fddde3);
-    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-error-1, #b60554);
-    border-radius: var(--slds-g-radius-border-2, 0.5rem);
-    padding: var(--slds-g-spacing-3, 0.75rem);
-}
-
-.tcm-downgrade-warning__header {
-    display: flex;
-    align-items: center;
-    gap: var(--slds-g-spacing-2, 0.5rem);
-}
-
-.tcm-downgrade-warning__title {
-    font-size: var(--slds-g-font-size-base, 13px);
-    font-weight: var(--slds-g-font-weight-7, 700);
-    color: var(--slds-g-color-error-1, #b60554);
-}
-
-.tcm-downgrade-warning__body {
-    font-size: var(--slds-g-font-size-base, 13px);
-    color: var(--slds-g-color-error-1, #b60554);
-    margin: 0;
-    line-height: var(--slds-g-font-line-height-2, 1.375);
-}
-
-.tcm-downgrade-warning__list {
-    margin: 0;
-    padding-left: var(--slds-g-spacing-4, 1rem);
-}
-
-.tcm-downgrade-warning__list li {
-    font-size: var(--slds-g-font-size-base, 13px);
-    color: var(--slds-g-color-error-1, #b60554);
-    line-height: var(--slds-g-font-line-height-2, 1.375);
 }

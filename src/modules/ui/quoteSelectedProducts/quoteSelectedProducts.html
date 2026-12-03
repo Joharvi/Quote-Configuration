@@ -136,7 +136,12 @@
                                                     </div>
                                                 </template>
                                                 <div class="slds-media__body">
-                                                    <a href="javascript:void(0)" class="qsp-product-link qsp-product-link_wrap">{product.name}</a>
+                                                    <div class="qsp-name-badges">
+                                                        <span class="qsp-product-name qsp-product-name_wrap">{product.name}</span>
+                                                        <template lwc:if={product.typeLabel}>
+                                                            <lightning-badge label={product.typeLabel} class={product.typeBadgeClass}></lightning-badge>
+                                                        </template>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </template>
@@ -175,6 +180,11 @@
                                                 onchange={handleTenantChange}
                                                 class="qsp-tenant-select">
                                             </lightning-combobox>
+                                            <template lwc:if={showChildTenantWarning}>
+                                                <p class="qsp-child-tenant-warning">
+                                                    Child tenant setup incomplete
+                                                </p>
+                                            </template>
                                         </td>
                                     </template>
 

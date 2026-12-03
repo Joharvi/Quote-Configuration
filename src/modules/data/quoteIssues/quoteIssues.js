@@ -8,7 +8,7 @@ export function getQuoteIssues() {
         issues: unassigned.map(p => ({
             id: p.id,
             severity: 'warning',
-            message: `Configure Tenant | ${p.name}`,
+            message: `"${p.name}" has child tenant setups incomplete`,
             action: { label: 'Configure Tenant', event: 'configuretenant' },
         })),
         productCount: products.length,

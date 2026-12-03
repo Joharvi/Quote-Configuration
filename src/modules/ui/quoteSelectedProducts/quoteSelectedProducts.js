@@ -37,11 +37,16 @@ export default class QuoteSelectedProducts extends LightningElement {
         return this.actionsVariant === 'menu';
     }
 
+    get showChildTenantWarning() {
+        return true;
+    }
+
     /**
      * Flatten products into tree order: each parent immediately followed by
      * its children (extra tenants). Adds display properties per row.
      */
     get treeProducts() {
+        const TYPE_LABELS = { parent: 'Commercial', bundled: 'Bundle', alacarte: 'A la Carte' };
         const all = this.products || [];
         const parents = all.filter(p => !p.parentId);
         const result = [];
@@ -53,6 +58,8 @@ export default class QuoteSelectedProducts extends LightningElement {
                 // Show "+" button on parent rows whenever the tenant column is visible
                 showAddNew: this.showTenantColumn,
                 rowClass: 'slds-hint-parent',
+                typeLabel: TYPE_LABELS[parent.type] || '',
+                typeBadgeClass: `qsp-type-badge qsp-type-badge_${parent.type || 'default'}`,
             });
             for (const child of children) {
                 result.push({
@@ -60,6 +67,8 @@ export default class QuoteSelectedProducts extends LightningElement {
                     isChild: true,
                     showAddNew: false,
                     rowClass: 'slds-hint-parent qsp-row_child',
+                    typeLabel: '',
+                    typeBadgeClass: '',
                 });
             }
         }

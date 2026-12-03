@@ -5,79 +5,7 @@ import { getActiveFlowId } from '../../data/flowConfig/flowConfig';
 import { loadProducts, saveProducts, loadAssignments, saveAssignments } from '../../data/productStore/productStore';
 import { onQuoteUpdate, notifyQuoteUpdate } from '../../data/quoteEvents/quoteEvents';
 import { getTenantSelectOptions, getOrgById, buildAssignmentFromOrg } from '../../data/tenantStore/tenantStore';
-
-const FORCE_COM_DEFAULT_ORG = {
-    mode: 'existing',
-    orgId: 'prod',
-    orgDisplayId: '00D500000018fT5EAI',
-    environment: 'Production',
-    name: 'Acme Corp Production',
-    type: 'Production',
-};
-
-const SLACK_DEFAULT_ORG = {
-    mode: 'existing',
-    orgId: 'slack-eg',
-    orgDisplayId: 'T01EG23ABCD',
-    environment: 'Slack Enterprise Grid',
-    name: 'Acme Corp — Enterprise Grid',
-    type: 'Enterprise Grid',
-};
-
-const CORE_SKUS = [
-    'Data 360 Provisioning',
-    'Salesforce Foundations',
-    'Flex Entitlements - Core',
-    'Slack Provisioning - Core & Advanced (Business+), 1:1 qty',
-];
-const ADVANCED_SKUS = [
-    'Data 360 Provisioning',
-    'Salesforce Foundations',
-    'Flex Entitlements - Advanced',
-    'Slack Provisioning - Core & Advanced (Business+), 1:1 qty',
-    'Backup & Recover (10GB data / 10GB files)',
-    'Archive (10GB data / 10GB files)',
-];
-const MAX_SKUS = [
-    'Data 360 Provisioning',
-    'Salesforce Foundations',
-    'Flex Entitlements - Max',
-    'Slack Provisioning - Max (Enterprise+), 1:1 qty',
-    'Backup & Recover (10GB data / 10GB files)',
-    'Archive (10GB data / 10GB files)',
-    'Spiff Provisioning, 1:1 qty',
-];
-
-const ALL_CATALOG_ITEMS = [
-    // Parent SKUs — Sales & Service Cloud
-    { id: 'p1', name: 'Sales & Service Cloud - Core', price: '$325/user/mo', type: 'parent', technicalSkus: CORE_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p2', name: 'Sales & Service Cloud - Advanced', price: '$525/user/mo', type: 'parent', technicalSkus: ADVANCED_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p3', name: 'Sales & Service Cloud - Max', price: '$700/user/mo', type: 'parent', technicalSkus: MAX_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    // Parent SKUs — Sales Cloud
-    { id: 'p4', name: 'Sales Cloud - Core', price: '$195/user/mo', type: 'parent', technicalSkus: CORE_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p5', name: 'Sales Cloud - Advanced', price: '$395/user/mo', type: 'parent', technicalSkus: ADVANCED_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p6', name: 'Sales Cloud - Max', price: '$550/user/mo', type: 'parent', technicalSkus: MAX_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    // Parent SKUs — Service Cloud
-    { id: 'p7', name: 'Service Cloud - Core', price: '$195/user/mo', type: 'parent', technicalSkus: CORE_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p8', name: 'Service Cloud - Advanced', price: '$395/user/mo', type: 'parent', technicalSkus: ADVANCED_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'p9', name: 'Service Cloud - Max', price: '$550/user/mo', type: 'parent', technicalSkus: MAX_SKUS, defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    // Bundled products (no standalone SKU)
-    { id: 'b1', name: 'Tableau Next (with Tableau Agent)', price: '$75/user/mo', type: 'bundled', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'b2', name: 'Premier Success', price: '$45/user/mo', type: 'bundled', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    // Standalone Slack SKUs
-    { id: 's1', name: 'Slack Business+', price: '$12.50/user/mo', type: 'parent', technicalSkus: [], defaultOrg: SLACK_DEFAULT_ORG, provider: 'slack-standard' },
-    { id: 's2', name: 'Slack Enterprise Grid', price: '$22.50/user/mo', type: 'parent', technicalSkus: [], defaultOrg: SLACK_DEFAULT_ORG, provider: 'slack-grid' },
-    // Standalone Spiff
-    { id: 'sp1', name: 'Spiff (Incentive Compensation)', price: '$65/user/mo', type: 'parent', technicalSkus: [], defaultOrg: null, provider: 'spiff' },
-    // A la carte — Agentforce add-ons
-    { id: 'a1', name: 'Agentforce for Sales', price: '$125/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a2', name: 'Agentforce for Service', price: '$125/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a3', name: 'Agentforce for Field Service', price: '$125/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a4', name: 'Agentforce for Industries', price: '$150/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a5', name: 'Agentforce for CRM (Sales + Service)', price: '$150/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a6', name: 'Agentforce for Sales & Service - Core', price: '$125/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-    { id: 'a7', name: 'Agentforce for Sales & Service - Advanced', price: '$175/user/mo', type: 'alacarte', technicalSkus: [], defaultOrg: FORCE_COM_DEFAULT_ORG, provider: 'force.com' },
-];
+import { ALL_CATALOG_ITEMS, getTechnicalSkusById } from '../../data/catalogStore/catalogStore';
 
 export default class QuoteProductSelection extends LightningElement {
     @track _selectedProducts = [];
@@ -127,14 +55,17 @@ export default class QuoteProductSelection extends LightningElement {
     /* ---- Selected products (enriched with tenant data for display) ---- */
 
     get selectedProducts() {
-        return this._selectedProducts.map(p => {
+        const all = this._selectedProducts;
+        return all.map(p => {
             const assignment = this.tenantAssignments[p.id];
             const isAssigned = !!assignment;
-            const tenantOrgId = (assignment && assignment.mode === 'existing') ? (assignment.orgId || '') : '';
+            const tenantOrgId = (assignment && assignment.mode === 'existing') ? (assignment.orgId || '') : 'prod';
             const tenantDisplay = isAssigned
                 ? `${assignment.environment} · ${assignment.orgDisplayId}`
                 : 'Not configured';
-            return { ...p, isAssigned, showWarning: !isAssigned, tenantDisplay, tenantOrgId };
+            const children = all.filter(c => c.parentId === p.id);
+            const hasUnassignedChildren = children.length > 0 && children.some(c => !this.tenantAssignments[c.id]);
+            return { ...p, isAssigned, showWarning: !isAssigned, tenantDisplay, tenantOrgId, hasUnassignedChildren };
         });
     }
 
@@ -206,7 +137,7 @@ export default class QuoteProductSelection extends LightningElement {
 
         this._selectedProducts = [
             ...this._selectedProducts,
-            { id: product.id, name: product.name, price: product.price, quantity: 1, provider: product.provider },
+            { id: product.id, name: product.name, price: product.price, quantity: 1, provider: product.provider, technicalSkus: product.technicalSkus || [], type: product.type },
         ];
 
         // Version C: auto-assign default org when product is added
@@ -272,7 +203,7 @@ export default class QuoteProductSelection extends LightningElement {
         const productId = event.detail.id;
         const product = this._selectedProducts.find(p => p.id === productId);
         if (!product) return;
-        await this._openTenantModal(productId, product.name, product.provider, null);
+        await this._openTenantModal(productId, product);
     }
 
     async handleAddNewTenant(event) {
@@ -282,12 +213,13 @@ export default class QuoteProductSelection extends LightningElement {
 
         const result = await TenantConfigModal.open({
             size: 'large',
-            label: 'Add Tenant',
-            modalDescription: 'Assign an additional environment to this product. It will be provisioned alongside the default tenant.',
+            label: 'Maintain Tenant Information',
             productName: product.name,
             productProvider: product.provider || 'force.com',
+            quantity: product.quantity || 0,
+            accountName: 'Goodyear Tire & Rubber Company',
+            technicalSkus: product.technicalSkus || getTechnicalSkusById(product.id),
             initialAssignment: null,
-            initialMode: null,
         });
 
         if (result) {
@@ -308,16 +240,17 @@ export default class QuoteProductSelection extends LightningElement {
         }
     }
 
-    async _openTenantModal(productId, productName, productProvider, initialMode) {
+    async _openTenantModal(productId, product) {
         const existing = this.tenantAssignments[productId] || null;
         const result = await TenantConfigModal.open({
             size: 'large',
-            label: 'Tenant & Fulfillment Configuration',
-            modalDescription: 'Assign this product to an existing org or provision a brand-new environment.',
-            productName,
-            productProvider: productProvider || 'force.com',
+            label: 'Maintain Tenant Information',
+            productName: product.name,
+            productProvider: product.provider || 'force.com',
+            quantity: product.quantity || 0,
+            accountName: 'Goodyear Tire & Rubber Company',
+            technicalSkus: product.technicalSkus || getTechnicalSkusById(product.id),
             initialAssignment: existing,
-            initialMode: initialMode || null,
         });
         if (result) {
             this.tenantAssignments = { ...this.tenantAssignments, [productId]: result };

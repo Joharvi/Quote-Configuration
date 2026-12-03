@@ -43,10 +43,14 @@ export default class QuoteProductCatalog extends LightningElement {
     }
 
     get enrichedItems() {
+        const TYPE_LABELS = { parent: 'Commercial', bundled: 'Bundle', alacarte: 'A la Carte' };
         return this.paginatedItems.map(item => ({
             ...item,
             rowClass: `slds-hint-parent qpc-row${item.isSelected ? ' qpc-row_selected slds-is-selected' : ''}`,
             ariaSelected: item.isSelected ? 'true' : 'false',
+            typeLabel: TYPE_LABELS[item.type] || '',
+            typeBadgeClass: `qpc-type-badge qpc-type-badge_${item.type || 'default'}`,
+            showAdded: item.isSelected,
         }));
     }
 
