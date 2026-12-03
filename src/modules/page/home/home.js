@@ -10,23 +10,29 @@ const BADGE_CLASS_MAP = {
     live: 'home-flow-card__badge home-flow-card__badge_live',
     'in-progress': 'home-flow-card__badge home-flow-card__badge_in-progress',
     exploration: 'home-flow-card__badge home-flow-card__badge_exploration',
+    recommended: 'home-flow-card__badge home-flow-card__badge_recommended',
+    warning: 'home-flow-card__badge home-flow-card__badge_warning',
 };
 
 export default class Home extends LightningElement {
-    get illustrationSrc() {
-        return `${import.meta.env.BASE_URL}images/nba-hero-illustration.svg`;
-    }
+
 
     get flowCount() {
         return FLOWS.length;
     }
 
     get flows() {
-        return FLOWS.map((flow) => ({
-            ...flow,
-            badgeClass: BADGE_CLASS_MAP[flow.badgeVariant] ?? 'home-flow-card__badge',
-            stepsWithKey: flow.steps.map((step, i) => ({ step, key: `${flow.id}-${i}` })),
-        }));
+        return FLOWS.map((flow) => {
+            const isRecommended = flow.badgeVariant === 'recommended';
+            return {
+                ...flow,
+                badgeClass: BADGE_CLASS_MAP[flow.badgeVariant] ?? 'home-flow-card__badge',
+                stepsWithKey: flow.steps.map((step, i) => ({ step, key: `${flow.id}-${i}` })),
+                cardClass: isRecommended
+                    ? 'home-flow-card home-flow-card_recommended'
+                    : 'home-flow-card',
+            };
+        });
     }
 
     get requirementAreas() {
@@ -50,7 +56,7 @@ export default class Home extends LightningElement {
     }
 
     handleStartDefaultFlow() {
-        this._launchFlow('version-a');
+        this._launchFlow('version-b');
     }
 
     handleScrollToFlows() {

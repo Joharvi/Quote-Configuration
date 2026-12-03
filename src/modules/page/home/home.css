@@ -11,7 +11,7 @@
 .home-hero {
     display: flex;
     align-items: stretch;
-    min-height: calc(100vh - var(--fn-bar-height, 0px) - 56px);
+    min-height: auto;
     background: linear-gradient(135deg, #001639 0%, #032d60 55%, #0176d3 100%);
     gap: 0;
     overflow: hidden;
@@ -20,7 +20,7 @@
 
 .home-hero__content {
     flex: 0 0 auto;
-    width: min(560px, 50%);
+    width: 100%;
     padding: var(--slds-g-spacing-12, 3rem) var(--slds-g-spacing-8, 2rem);
     display: flex;
     flex-direction: column;
@@ -55,7 +55,7 @@
     line-height: 1.6;
     color: color-mix(in oklab, var(--slds-g-color-on-accent-1, #ffffff), transparent 15%);
     margin: 0 0 var(--slds-g-spacing-7, 1.75rem);
-    max-width: 500px;
+    max-width: 640px;
 }
 
 .home-hero__actions {
@@ -84,23 +84,6 @@
     filter: brightness(0) invert(1);
 }
 
-.home-hero__illustration {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.home-hero__illustration img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left center;
-    display: block;
-}
 
 /* ─── Context Cards ─────────────────────────────────────────── */
 .home-context {
@@ -245,6 +228,32 @@
 .home-flow-card__badge_exploration {
     background-color: var(--slds-g-color-info-container-1, #e8f4fd);
     color: var(--slds-g-color-on-info-1, #014486);
+}
+
+.home-flow-card__badge_recommended {
+    background-color: var(--slds-g-color-success-container-1, #ebf7e6);
+    color: var(--slds-g-color-on-success-1, #2e7d32);
+}
+
+.home-flow-card__badge_warning {
+    background-color: var(--slds-g-color-warning-container-1, #fff3e0);
+    color: var(--slds-g-color-warning-base-50, #c06000);
+}
+
+/* ─── Recommended card pulse ────────────────────────────────── */
+@keyframes pulse-recommended {
+    0%   { box-shadow: 0 0 0 0 rgba(1, 118, 211, 0.45), 0 2px 4px rgba(0,0,0,0.04); }
+    60%  { box-shadow: 0 0 0 10px rgba(1, 118, 211, 0), 0 2px 4px rgba(0,0,0,0.04); }
+    100% { box-shadow: 0 0 0 0 rgba(1, 118, 211, 0), 0 2px 4px rgba(0,0,0,0.04); }
+}
+
+.home-flow-card_recommended {
+    border-color: var(--slds-g-color-brand-base-50, #0176d3);
+    animation: pulse-recommended 2.4s ease-out infinite;
+}
+
+.home-flow-card_recommended:hover {
+    animation: none;
 }
 
 .home-flow-card__title {
@@ -394,21 +403,6 @@
         padding: var(--slds-g-spacing-8, 2rem) var(--slds-g-spacing-5, 1.25rem);
     }
 
-    .home-hero__illustration {
-        position: relative;
-        height: 220px;
-        flex: none;
-        width: 100%;
-    }
-
-    .home-hero__illustration img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-    }
 
     .home-context,
     .home-flows,

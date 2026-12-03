@@ -19,7 +19,7 @@
                 <div class="home-hero__actions">
                     <lightning-button
                         variant="brand"
-                        label="Start Flow A"
+                        label="Start Flow B - Recommended"
                         onclick={handleStartDefaultFlow}>
                     </lightning-button>
                     <lightning-button
@@ -43,9 +43,7 @@
                     </span>
                 </div>
             </div>
-            <div class="home-hero__illustration" aria-hidden="true">
-                <img src={illustrationSrc} alt="" />
-            </div>
+
         </section>
 
         <!-- ═══════════════════════════════════════════════════════
@@ -118,7 +116,7 @@
 
             <div class="home-flows__grid">
                 <template for:each={flows} for:item="flow">
-                    <article key={flow.id} class="home-flow-card">
+                    <article key={flow.id} class={flow.cardClass}>
                         <header class="home-flow-card__header">
                             <span class="home-flow-card__label">{flow.label}</span>
                             <span class={flow.badgeClass}>{flow.badge}</span>

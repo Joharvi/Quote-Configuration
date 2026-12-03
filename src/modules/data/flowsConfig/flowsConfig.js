@@ -12,8 +12,8 @@ export const FLOWS = [
         description:
             'Sellers configure tenant assignments and fulfillment providers inline within the product selection step, keeping full context visible at once. Best for experienced sellers familiar with bundle architecture.',
         entryPath: '/opportunities',
-        badge: 'Live',
-        badgeVariant: 'live',
+        badge: 'Discarded',
+        badgeVariant: 'warning',
         steps: [
             'Quote Header',
             'Product Selection + Tenant Config',
@@ -30,8 +30,8 @@ export const FLOWS = [
         description:
             'Product selection and tenant configuration are separated into distinct sequential steps, reducing cognitive load on each screen. Hypothesis: separation improves error recovery and task completion rates.',
         entryPath: '/opportunities',
-        badge: 'Live',
-        badgeVariant: 'live',
+        badge: 'Recommended',
+        badgeVariant: 'recommended',
         steps: [
             'Quote Header',
             'Product Selection',
@@ -49,8 +49,8 @@ export const FLOWS = [
         description:
             'Intelligent defaults auto-assign existing tenants to products. Sellers only intervene when exceptions arise, with proactive warnings (e.g., Slack downgrade). Hypothesis: defaults reduce time-to-complete.',
         entryPath: '/opportunities',
-        badge: 'Live',
-        badgeVariant: 'live',
+        badge: 'Discarded',
+        badgeVariant: 'warning',
         steps: [
             'Quote Header',
             'Product Selection',
@@ -67,8 +67,8 @@ export const FLOWS = [
         description:
             'Each product row exposes an action menu with labeled options, improving discoverability for less-experienced sellers without slowing down power users. Hypothesis: labeled actions reduce training burden.',
         entryPath: '/opportunities',
-        badge: 'Exploration',
-        badgeVariant: 'exploration',
+        badge: 'Discarded',
+        badgeVariant: 'warning',
         steps: [
             'Quote Header',
             'Product Selection',
